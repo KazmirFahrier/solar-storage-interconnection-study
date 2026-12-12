@@ -25,7 +25,7 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 RAW = os.path.join(ROOT, "data", "psse")
 OUT = os.path.join(ROOT, "results", "psse")
 os.makedirs(OUT, exist_ok=True)
-LOG = open(os.path.join(OUT, "run_log.txt"), "w")
+LOG = open(os.path.join(OUT, "run_log.txt"), "a")
 
 
 def log(*a):

@@ -66,7 +66,9 @@ def screen(case: Case, tag: str, monitor_plant: bool = True) -> tuple[list[dict]
             return
         mon = [f for f in res.flows if monitor_plant or f["t"] < 888001]
         worst = max(mon, key=lambda f: f["pct"])
-        vbus = {n: v for n, v in res.vm.items() if n < 888001}
+        # lowest/highest network voltage: buses 1-29 (30-39 are machine terminals
+        # held by their own regulators); limits are still checked on every bus below
+        vbus = {n: v for n, v in res.vm.items() if n < 30}
         vall = res.vm
         lo = min(vbus, key=vbus.get)
         hi = max(vbus, key=vbus.get)

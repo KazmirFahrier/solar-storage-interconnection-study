@@ -1,245 +1,245 @@
 case,contingency,type,converged,islanded,max_pct,max_branch,vmin,vmin_bus,vmax,vmax_bus,n_over
-pre-plant,N-0 (base),base,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 1-2,branch,True,,94.1,L 2-3,0.982,31,1.0636,36,0
-pre-plant,L 1-39,branch,True,,78.6,L 2-3,0.982,31,1.0636,36,0
-pre-plant,L 2-3,branch,True,,79.0,L 26-27,0.982,31,1.0711,2,0
-pre-plant,L 2-25,branch,True,,84.2,L 26-27,0.982,31,1.0636,36,0
-pre-plant,T 2-30,branch,True,30,77.1,T 10-32,0.982,31,1.0636,36,0
-pre-plant,L 3-4,branch,True,,77.5,T 10-32,0.982,31,1.0703,25,0
-pre-plant,L 3-18,branch,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 4-5,branch,True,,83.3,L 4-14,0.982,31,1.0636,36,0
-pre-plant,L 4-14,branch,True,,104.2,L 6-11,0.982,31,1.0636,36,0
-pre-plant,L 5-6,branch,True,,91.9,L 6-7,0.982,31,1.0636,36,0
-pre-plant,L 5-8,branch,True,,86.7,L 6-7,0.982,31,1.0636,36,0
-pre-plant,L 6-7,branch,True,,86.3,L 5-8,0.974,7,1.0636,36,0
-pre-plant,L 6-11,branch,True,,106.7,L 13-14,0.982,31,1.0636,36,0
+pre-plant,N-0 (base),base,True,,76.4,L 16-19,0.991,20,1.0579,25,0
+pre-plant,L 1-2,branch,True,,94.1,L 2-3,0.9904,20,1.0549,25,0
+pre-plant,L 1-39,branch,True,,78.6,L 2-3,0.991,20,1.0575,25,0
+pre-plant,L 2-3,branch,True,,79.0,L 26-27,0.9866,20,1.0711,2,0
+pre-plant,L 2-25,branch,True,,84.2,L 26-27,0.99,20,1.0561,2,0
+pre-plant,T 2-30,branch,True,30,77.1,T 10-32,0.9882,8,1.0478,22,0
+pre-plant,L 3-4,branch,True,,77.5,T 10-32,0.9823,4,1.0703,25,0
+pre-plant,L 3-18,branch,True,,76.4,L 16-19,0.9908,20,1.0573,25,0
+pre-plant,L 4-5,branch,True,,83.3,L 4-14,0.9902,20,1.0567,25,0
+pre-plant,L 4-14,branch,True,,104.2,L 6-11,0.991,20,1.0567,25,0
+pre-plant,L 5-6,branch,True,,91.9,L 6-7,0.9897,8,1.0564,25,0
+pre-plant,L 5-8,branch,True,,86.7,L 6-7,0.9841,8,1.0577,25,0
+pre-plant,L 6-7,branch,True,,86.3,L 5-8,0.974,7,1.0571,25,0
+pre-plant,L 6-11,branch,True,,106.7,L 13-14,0.9901,20,1.0569,25,0
 pre-plant,T 6-31,branch,False,swing bus islanded,,,,,,,
-pre-plant,L 7-8,branch,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 8-9,branch,True,,77.5,T 10-32,0.9733,8,1.0636,36,0
-pre-plant,L 9-39,branch,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 10-11,branch,True,,109.5,L 10-13,0.982,31,1.0636,36,0
-pre-plant,L 10-13,branch,True,,112.8,L 6-11,0.982,31,1.0636,36,0
-pre-plant,T 10-32,branch,True,32,79.4,T 6-31,0.9564,12,1.0636,36,0
-pre-plant,T 12-11,branch,True,,76.4,L 16-19,0.9794,12,1.0636,36,0
-pre-plant,T 12-13,branch,True,,76.3,L 16-19,0.978,12,1.0636,36,0
-pre-plant,L 13-14,branch,True,,133.5,L 6-11,0.982,31,1.0636,36,1
-pre-plant,L 14-15,branch,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 15-16,branch,True,,82.6,L 16-17,0.9369,15,1.0636,36,0
-pre-plant,L 16-17,branch,True,,85.6,L 15-16,0.982,31,1.0636,36,0
-pre-plant,L 16-19,branch,True,19 20 33 34,81.7,L 13-14,0.982,31,1.0636,36,0
-pre-plant,L 16-21,branch,True,,114.5,L 23-24,0.982,31,1.0636,36,0
-pre-plant,L 16-24,branch,True,,77.0,L 16-19,0.982,31,1.0797,24,0
-pre-plant,L 17-18,branch,True,,86.1,L 2-3,0.982,31,1.0636,36,0
-pre-plant,L 17-27,branch,True,,76.6,L 16-19,0.982,31,1.0636,36,0
-pre-plant,T 19-20,branch,True,20 34,105.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,T 19-33,branch,True,33,93.1,L 13-14,0.9579,20,1.0636,36,0
-pre-plant,T 20-34,branch,True,34,85.3,L 13-14,0.94,20,1.0636,36,0
-pre-plant,L 21-22,branch,True,,161.9,L 23-24,0.9768,20,1.0636,36,1
-pre-plant,L 22-23,branch,True,,76.4,L 16-19,0.982,31,1.0636,36,0
-pre-plant,T 22-35,branch,True,35,94.3,L 13-14,0.9742,7,1.0636,36,0
-pre-plant,L 23-24,branch,True,,113.5,L 16-21,0.982,31,1.0636,36,0
+pre-plant,L 7-8,branch,True,,76.4,L 16-19,0.9909,20,1.0576,25,0
+pre-plant,L 8-9,branch,True,,77.5,T 10-32,0.9733,8,1.0615,9,0
+pre-plant,L 9-39,branch,True,,76.4,L 16-19,0.9908,20,1.0574,25,0
+pre-plant,L 10-11,branch,True,,109.5,L 10-13,0.9899,8,1.0571,25,0
+pre-plant,L 10-13,branch,True,,112.8,L 6-11,0.9899,20,1.0564,25,0
+pre-plant,T 10-32,branch,True,32,79.4,T 6-31,0.9564,12,1.0525,25,0
+pre-plant,T 12-11,branch,True,,76.4,L 16-19,0.9794,12,1.0578,25,0
+pre-plant,T 12-13,branch,True,,76.3,L 16-19,0.978,12,1.058,25,0
+pre-plant,L 13-14,branch,True,,133.5,L 6-11,0.99,20,1.0563,25,1
+pre-plant,L 14-15,branch,True,,76.4,L 16-19,0.9908,20,1.0569,25,0
+pre-plant,L 15-16,branch,True,,82.6,L 16-17,0.9369,15,1.0577,25,0
+pre-plant,L 16-17,branch,True,,85.6,L 15-16,0.9887,20,1.0564,25,0
+pre-plant,L 16-19,branch,True,19 20 33 34,81.7,L 13-14,0.9831,8,1.0527,25,0
+pre-plant,L 16-21,branch,True,,114.5,L 23-24,0.9874,20,1.0562,25,0
+pre-plant,L 16-24,branch,True,,77.0,L 16-19,0.9873,20,1.0797,24,0
+pre-plant,L 17-18,branch,True,,86.1,L 2-3,0.9913,20,1.0588,25,0
+pre-plant,L 17-27,branch,True,,76.6,L 16-19,0.9896,20,1.0566,25,0
+pre-plant,T 19-20,branch,True,20 34,105.4,L 16-19,0.9989,8,1.0578,25,0
+pre-plant,T 19-33,branch,True,33,93.1,L 13-14,0.9579,20,1.051,25,0
+pre-plant,T 20-34,branch,True,34,85.3,L 13-14,0.94,20,1.0529,25,0
+pre-plant,L 21-22,branch,True,,161.9,L 23-24,0.9768,20,1.0518,25,1
+pre-plant,L 22-23,branch,True,,76.4,L 16-19,0.9907,20,1.0576,25,0
+pre-plant,T 22-35,branch,True,35,94.3,L 13-14,0.9742,7,1.051,25,0
+pre-plant,L 23-24,branch,True,,113.5,L 16-21,0.9868,20,1.0559,25,0
 pre-plant,T 23-36,branch,True,36,88.5,L 13-14,0.9816,8,1.054,25,0
-pre-plant,L 25-26,branch,True,,77.1,L 2-3,0.982,31,1.0636,36,0
-pre-plant,T 25-37,branch,True,37,79.6,L 13-14,0.9816,8,1.0636,36,0
-pre-plant,L 26-27,branch,True,,110.0,L 2-3,0.982,31,1.0773,26,0
-pre-plant,L 26-28,branch,True,,76.5,L 16-19,0.982,31,1.0636,36,0
-pre-plant,L 26-29,branch,True,,90.2,L 28-29,0.982,31,1.0636,36,0
-pre-plant,L 28-29,branch,True,,90.2,L 26-29,0.982,31,1.0636,36,0
-pre-plant,T 29-38,branch,True,38,104.7,L 4-5,0.9572,7,1.0636,36,0
-pre-plant,G 30 hydro,gen,True,,84.3,L 16-19,0.982,31,1.0636,36,0
-pre-plant,G 32 nuke02,gen,True,,98.5,L 2-3,0.9222,32,1.0636,36,0
-pre-plant,G 33 fossil02,gen,True,,96.0,L 2-3,0.9525,33,1.0636,36,0
-pre-plant,G 34 fossil01,gen,True,,89.6,L 2-3,0.9325,34,1.0636,36,0
-pre-plant,G 35 nuke03,gen,True,,96.9,L 2-3,0.982,31,1.0636,36,0
-pre-plant,G 36 fossil04,gen,True,,92.1,L 16-19,0.982,31,1.0558,25,0
-pre-plant,G 37 nuke04,gen,True,,91.6,L 16-19,0.982,31,1.0636,36,0
-pre-plant,G 38 nuke05,gen,True,,101.2,L 16-19,0.982,31,1.0636,36,0
-"plant, proportional",N-0 (base),base,True,,91.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 1-2,branch,True,,101.9,L 2-3,0.982,31,1.0636,36,0
-"plant, proportional",L 1-39,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 2-3,branch,True,,97.4,L 26-27,0.982,31,1.0737,2,0
-"plant, proportional",L 2-25,branch,True,,109.9,L 26-27,0.982,31,1.0636,36,0
-"plant, proportional",T 2-30,branch,True,30,95.6,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 3-4,branch,True,,92.2,PSU T1,0.982,31,1.066,25,0
-"plant, proportional",L 3-18,branch,True,,91.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 4-5,branch,True,,91.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 4-14,branch,True,,101.1,L 6-11,0.982,31,1.0636,36,0
-"plant, proportional",L 5-6,branch,True,,91.8,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 5-8,branch,True,,91.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 6-7,branch,True,,91.6,PV GSU EQ,0.9741,7,1.0636,36,0
-"plant, proportional",L 6-11,branch,True,,103.2,L 4-14,0.982,31,1.0636,36,0
+pre-plant,L 25-26,branch,True,,77.1,L 2-3,0.9901,20,1.0576,25,0
+pre-plant,T 25-37,branch,True,37,79.6,L 13-14,0.9816,8,1.0512,2,0
+pre-plant,L 26-27,branch,True,,110.0,L 2-3,0.9863,20,1.0773,26,0
+pre-plant,L 26-28,branch,True,,76.5,L 16-19,0.99,20,1.0542,25,0
+pre-plant,L 26-29,branch,True,,90.2,L 28-29,0.9896,20,1.0531,25,0
+pre-plant,L 28-29,branch,True,,90.2,L 26-29,0.9892,20,1.0518,25,0
+pre-plant,T 29-38,branch,True,38,104.7,L 4-5,0.9572,7,1.0429,2,0
+pre-plant,G 30 hydro,gen,True,,84.3,L 16-19,0.987,20,1.0468,22,0
+pre-plant,G 32 nuke02,gen,True,,98.5,L 2-3,0.9725,12,1.0535,25,0
+pre-plant,G 33 fossil02,gen,True,,96.0,L 2-3,0.9605,20,1.0534,25,0
+pre-plant,G 34 fossil01,gen,True,,89.6,L 2-3,0.9409,20,1.0544,25,0
+pre-plant,G 35 nuke03,gen,True,,96.9,L 2-3,0.9829,20,1.0534,25,0
+pre-plant,G 36 fossil04,gen,True,,92.1,L 16-19,0.9882,20,1.0558,25,0
+pre-plant,G 37 nuke04,gen,True,,91.6,L 16-19,0.9872,20,1.0526,2,0
+pre-plant,G 38 nuke05,gen,True,,101.2,L 16-19,0.9821,20,1.0477,2,0
+"plant, proportional",N-0 (base),base,True,,91.4,PV GSU EQ,0.9914,20,1.0598,25,0
+"plant, proportional",L 1-2,branch,True,,101.9,L 2-3,0.9911,20,1.0565,25,0
+"plant, proportional",L 1-39,branch,True,,91.5,PV GSU EQ,0.9913,20,1.0593,25,0
+"plant, proportional",L 2-3,branch,True,,97.4,L 26-27,0.9883,20,1.0737,2,0
+"plant, proportional",L 2-25,branch,True,,109.9,L 26-27,0.9915,20,1.0565,2,0
+"plant, proportional",T 2-30,branch,True,30,95.6,PV GSU EQ,0.9895,8,1.0526,26,0
+"plant, proportional",L 3-4,branch,True,,92.2,PSU T1,0.982,4,1.066,25,0
+"plant, proportional",L 3-18,branch,True,,91.4,PV GSU EQ,0.9914,20,1.0592,25,0
+"plant, proportional",L 4-5,branch,True,,91.7,PV GSU EQ,0.9911,20,1.0589,25,0
+"plant, proportional",L 4-14,branch,True,,101.1,L 6-11,0.9915,20,1.0586,25,0
+"plant, proportional",L 5-6,branch,True,,91.8,PV GSU EQ,0.9902,8,1.0586,25,0
+"plant, proportional",L 5-8,branch,True,,91.4,PV GSU EQ,0.9841,8,1.0596,25,0
+"plant, proportional",L 6-7,branch,True,,91.6,PV GSU EQ,0.9741,7,1.0592,25,0
+"plant, proportional",L 6-11,branch,True,,103.2,L 4-14,0.9907,8,1.0591,25,0
 "plant, proportional",T 6-31,branch,False,swing bus islanded,,,,,,,
-"plant, proportional",L 7-8,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 8-9,branch,True,,91.9,PV GSU EQ,0.974,8,1.0636,36,0
-"plant, proportional",L 9-39,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 10-11,branch,True,,105.7,L 10-13,0.982,31,1.0636,36,0
-"plant, proportional",L 10-13,branch,True,,109.1,L 6-11,0.982,31,1.0636,36,0
-"plant, proportional",T 10-32,branch,True,32,94.3,PV GSU EQ,0.9587,12,1.0636,36,0
-"plant, proportional",T 12-11,branch,True,,91.4,PV GSU EQ,0.9799,12,1.0636,36,0
-"plant, proportional",T 12-13,branch,True,,91.4,PV GSU EQ,0.9784,12,1.0636,36,0
-"plant, proportional",L 13-14,branch,True,,128.7,L 6-11,0.982,31,1.0636,36,1
-"plant, proportional",L 14-15,branch,True,,91.6,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 15-16,branch,True,,91.3,PV GSU EQ,0.9367,15,1.0636,36,0
-"plant, proportional",L 16-17,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 16-19,branch,True,19 20 33 34,94.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 16-21,branch,True,,107.3,L 23-24,0.982,31,1.0636,36,0
-"plant, proportional",L 16-24,branch,True,,92.3,PV GSU EQ,0.982,31,1.0806,24,0
-"plant, proportional",L 17-18,branch,True,,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 17-27,branch,True,,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",T 19-20,branch,True,20 34,101.7,L 16-19,0.982,31,1.0636,36,0
-"plant, proportional",T 19-33,branch,True,33,96.5,PV GSU EQ,0.9616,20,1.0636,36,0
-"plant, proportional",T 20-34,branch,True,34,94.3,PV GSU EQ,0.9433,20,1.0636,36,0
-"plant, proportional",L 21-22,branch,True,,154.3,L 23-24,0.98,20,1.0636,36,1
-"plant, proportional",L 22-23,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",T 22-35,branch,True,35,96.4,PV GSU EQ,0.9767,7,1.0636,36,0
-"plant, proportional",L 23-24,branch,True,,106.5,L 16-21,0.982,31,1.0636,36,0
-"plant, proportional",T 23-36,branch,True,36,92.8,PV GSU EQ,0.982,31,1.0566,25,0
-"plant, proportional",L 25-26,branch,True,,95.6,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",T 25-37,branch,True,37,93.8,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 26-27,branch,True,,134.4,L 2-25,0.982,31,1.0636,36,2
-"plant, proportional",L 26-28,branch,True,,97.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 26-29,branch,True,,100.0,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",L 28-29,branch,True,,100.0,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",T 29-38,branch,True,38,100.0,ES GSU EQ,0.9678,7,1.0636,36,0
-"plant, proportional",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,73.6,T 10-32,0.982,31,1.0636,36,0
-"plant, proportional",PSU T1,branch,True,888002 888003 888004 888005 888006,73.6,T 10-32,0.982,31,1.0636,36,0
-"plant, proportional",PV COLLECTOR EQ,branch,True,888003 888004,92.3,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",PV GSU EQ,branch,True,888004,93.8,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",ES COLLECTOR EQ,branch,True,888005 888006,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",ES GSU EQ,branch,True,888006,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",G 30 hydro,gen,True,,96.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",G 32 nuke02,gen,True,,100.6,L 2-3,0.9235,32,1.0636,36,0
-"plant, proportional",G 33 fossil02,gen,True,,98.2,L 2-3,0.9556,33,1.0636,36,0
-"plant, proportional",G 34 fossil01,gen,True,,95.0,PV GSU EQ,0.9358,34,1.0636,36,0
-"plant, proportional",G 35 nuke03,gen,True,,99.2,L 2-3,0.982,31,1.0636,36,0
-"plant, proportional",G 36 fossil04,gen,True,,94.2,L 2-3,0.982,31,1.0585,25,0
-"plant, proportional",G 37 nuke04,gen,True,,94.2,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",G 38 nuke05,gen,True,,98.1,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",G 888004 SOLAR,gen,True,,92.6,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional",G 888006 BESS,gen,True,,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",N-0 (base),base,True,,91.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 1-2,branch,True,,109.9,L 2-3,0.9819,8,1.0636,36,0
-"plant, bus 39",L 1-39,branch,True,,94.2,L 2-3,0.982,31,1.0636,36,0
-"plant, bus 39",L 2-3,branch,True,,95.8,PV GSU EQ,0.982,31,1.0675,25,0
-"plant, bus 39",L 2-25,branch,True,,117.8,L 26-27,0.982,31,1.0636,36,0
-"plant, bus 39",T 2-30,branch,True,30,97.9,PV GSU EQ,0.982,31,1.0636,36,0
+"plant, proportional",L 7-8,branch,True,,91.5,PV GSU EQ,0.9913,20,1.0596,25,0
+"plant, proportional",L 8-9,branch,True,,91.9,PV GSU EQ,0.974,8,1.0615,9,0
+"plant, proportional",L 9-39,branch,True,,91.5,PV GSU EQ,0.9913,20,1.0595,25,0
+"plant, proportional",L 10-11,branch,True,,105.7,L 10-13,0.9901,8,1.0592,25,0
+"plant, proportional",L 10-13,branch,True,,109.1,L 6-11,0.9911,20,1.0587,25,0
+"plant, proportional",T 10-32,branch,True,32,94.3,PV GSU EQ,0.9587,12,1.0557,25,0
+"plant, proportional",T 12-11,branch,True,,91.4,PV GSU EQ,0.9799,12,1.0597,25,0
+"plant, proportional",T 12-13,branch,True,,91.4,PV GSU EQ,0.9784,12,1.0598,25,0
+"plant, proportional",L 13-14,branch,True,,128.7,L 6-11,0.991,20,1.0586,25,1
+"plant, proportional",L 14-15,branch,True,,91.6,PV GSU EQ,0.9913,20,1.059,25,0
+"plant, proportional",L 15-16,branch,True,,91.3,PV GSU EQ,0.9367,15,1.0584,25,0
+"plant, proportional",L 16-17,branch,True,,91.5,PV GSU EQ,0.9906,20,1.059,25,0
+"plant, proportional",L 16-19,branch,True,19 20 33 34,94.7,PV GSU EQ,0.9856,8,1.0564,25,0
+"plant, proportional",L 16-21,branch,True,,107.3,L 23-24,0.9892,20,1.059,25,0
+"plant, proportional",L 16-24,branch,True,,92.3,PV GSU EQ,0.9887,20,1.0806,24,0
+"plant, proportional",L 17-18,branch,True,,91.3,PV GSU EQ,0.9916,20,1.0593,25,0
+"plant, proportional",L 17-27,branch,True,,91.3,PV GSU EQ,0.9906,20,1.0606,25,0
+"plant, proportional",T 19-20,branch,True,20 34,101.7,L 16-19,0.9991,8,1.0599,25,0
+"plant, proportional",T 19-33,branch,True,33,96.5,PV GSU EQ,0.9616,20,1.0553,25,0
+"plant, proportional",T 20-34,branch,True,34,94.3,PV GSU EQ,0.9433,20,1.0563,25,0
+"plant, proportional",L 21-22,branch,True,,154.3,L 23-24,0.98,20,1.0566,25,1
+"plant, proportional",L 22-23,branch,True,,91.5,PV GSU EQ,0.9912,20,1.0597,25,0
+"plant, proportional",T 22-35,branch,True,35,96.4,PV GSU EQ,0.9767,7,1.0552,25,0
+"plant, proportional",L 23-24,branch,True,,106.5,L 16-21,0.9885,20,1.0588,25,0
+"plant, proportional",T 23-36,branch,True,36,92.8,PV GSU EQ,0.9831,8,1.0566,25,0
+"plant, proportional",L 25-26,branch,True,,95.6,PV GSU EQ,0.9914,20,1.0582,25,0
+"plant, proportional",T 25-37,branch,True,37,93.8,PV GSU EQ,0.984,8,1.0533,2,0
+"plant, proportional",L 26-27,branch,True,,134.4,L 2-25,0.9863,20,1.0617,25,2
+"plant, proportional",L 26-28,branch,True,,97.3,PV GSU EQ,0.9914,20,1.0598,25,0
+"plant, proportional",L 26-29,branch,True,,100.0,ES GSU EQ,0.9921,20,1.0593,25,0
+"plant, proportional",L 28-29,branch,True,,100.0,ES GSU EQ,0.9918,20,1.058,25,0
+"plant, proportional",T 29-38,branch,True,38,100.0,ES GSU EQ,0.9678,7,1.0498,2,0
+"plant, proportional",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,73.6,T 10-32,0.9914,20,1.0573,25,0
+"plant, proportional",PSU T1,branch,True,888002 888003 888004 888005 888006,73.6,T 10-32,0.9914,20,1.0574,25,0
+"plant, proportional",PV COLLECTOR EQ,branch,True,888003 888004,92.3,ES GSU EQ,0.9914,20,1.0578,25,0
+"plant, proportional",PV GSU EQ,branch,True,888004,93.8,ES GSU EQ,0.9914,20,1.0578,25,0
+"plant, proportional",ES COLLECTOR EQ,branch,True,888005 888006,91.3,PV GSU EQ,0.9914,20,1.0592,25,0
+"plant, proportional",ES GSU EQ,branch,True,888006,91.3,PV GSU EQ,0.9914,20,1.0592,25,0
+"plant, proportional",G 30 hydro,gen,True,,96.7,PV GSU EQ,0.9892,20,1.0526,26,0
+"plant, proportional",G 32 nuke02,gen,True,,100.6,L 2-3,0.974,12,1.0572,25,0
+"plant, proportional",G 33 fossil02,gen,True,,98.2,L 2-3,0.9642,20,1.0574,25,0
+"plant, proportional",G 34 fossil01,gen,True,,95.0,PV GSU EQ,0.9443,20,1.0578,25,0
+"plant, proportional",G 35 nuke03,gen,True,,99.2,L 2-3,0.9852,20,1.0574,25,0
+"plant, proportional",G 36 fossil04,gen,True,,94.2,L 2-3,0.9897,20,1.0585,25,0
+"plant, proportional",G 37 nuke04,gen,True,,94.2,PV GSU EQ,0.9897,20,1.0549,2,0
+"plant, proportional",G 38 nuke05,gen,True,,98.1,PV GSU EQ,0.987,20,1.0526,26,0
+"plant, proportional",G 888004 SOLAR,gen,True,,92.6,ES GSU EQ,0.9912,20,1.0582,25,0
+"plant, proportional",G 888006 BESS,gen,True,,91.3,PV GSU EQ,0.9913,20,1.0593,25,0
+"plant, bus 39",N-0 (base),base,True,,91.7,PV GSU EQ,0.9906,20,1.0598,25,0
+"plant, bus 39",L 1-2,branch,True,,109.9,L 2-3,0.9819,8,1.0559,25,0
+"plant, bus 39",L 1-39,branch,True,,94.2,L 2-3,0.9883,8,1.0585,25,0
+"plant, bus 39",L 2-3,branch,True,,95.8,PV GSU EQ,0.9869,20,1.0675,25,0
+"plant, bus 39",L 2-25,branch,True,,117.8,L 26-27,0.9889,20,1.0515,2,0
+"plant, bus 39",T 2-30,branch,True,30,97.9,PV GSU EQ,0.986,8,1.0526,26,0
 "plant, bus 39",L 3-4,branch,True,,91.4,PV GSU EQ,0.9796,4,1.0646,25,0
-"plant, bus 39",L 3-18,branch,True,,91.6,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 4-5,branch,True,,92.1,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 4-14,branch,True,,112.3,L 6-11,0.982,31,1.0636,36,0
-"plant, bus 39",L 5-6,branch,True,,96.4,L 6-7,0.982,31,1.0636,36,0
-"plant, bus 39",L 5-8,branch,True,,96.2,L 6-7,0.9804,8,1.0636,36,0
-"plant, bus 39",L 6-7,branch,True,,95.9,L 5-8,0.9701,7,1.0636,36,0
-"plant, bus 39",L 6-11,branch,True,,114.1,L 4-14,0.982,31,1.0636,36,0
+"plant, bus 39",L 3-18,branch,True,,91.6,PV GSU EQ,0.9905,20,1.0595,25,0
+"plant, bus 39",L 4-5,branch,True,,92.1,PV GSU EQ,0.99,20,1.0591,25,0
+"plant, bus 39",L 4-14,branch,True,,112.3,L 6-11,0.9897,8,1.0585,25,0
+"plant, bus 39",L 5-6,branch,True,,96.4,L 6-7,0.9871,8,1.0585,25,0
+"plant, bus 39",L 5-8,branch,True,,96.2,L 6-7,0.9804,8,1.0595,25,0
+"plant, bus 39",L 6-7,branch,True,,95.9,L 5-8,0.9701,7,1.0589,25,0
+"plant, bus 39",L 6-11,branch,True,,114.1,L 4-14,0.9874,8,1.0587,25,0
 "plant, bus 39",T 6-31,branch,False,swing bus islanded,,,,,,,
-"plant, bus 39",L 7-8,branch,True,,91.8,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 8-9,branch,True,,92.7,PV GSU EQ,0.9721,8,1.0636,36,0
-"plant, bus 39",L 9-39,branch,True,,91.9,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 10-11,branch,True,,109.6,L 10-13,0.982,31,1.0636,36,0
-"plant, bus 39",L 10-13,branch,True,,115.3,L 6-11,0.982,31,1.0636,36,0
-"plant, bus 39",T 10-32,branch,True,32,95.9,PV GSU EQ,0.9547,12,1.0636,36,0
-"plant, bus 39",T 12-11,branch,True,,91.8,PV GSU EQ,0.9779,12,1.0636,36,0
-"plant, bus 39",T 12-13,branch,True,,91.7,PV GSU EQ,0.9763,12,1.0636,36,0
-"plant, bus 39",L 13-14,branch,True,,133.5,L 6-11,0.982,31,1.0636,36,1
-"plant, bus 39",L 14-15,branch,True,,91.9,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 15-16,branch,True,,91.5,PV GSU EQ,0.9329,15,1.0636,36,0
-"plant, bus 39",L 16-17,branch,True,,91.8,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 16-19,branch,True,19 20 33 34,95.9,PV GSU EQ,0.9816,8,1.0636,36,0
-"plant, bus 39",L 16-21,branch,True,,114.5,L 23-24,0.982,31,1.0636,36,0
-"plant, bus 39",L 16-24,branch,True,,93.1,PV GSU EQ,0.982,31,1.0796,24,0
-"plant, bus 39",L 17-18,branch,True,,96.4,L 2-25,0.982,31,1.0636,36,0
-"plant, bus 39",L 17-27,branch,True,,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",T 19-20,branch,True,20 34,105.4,L 16-19,0.982,31,1.0636,36,0
-"plant, bus 39",T 19-33,branch,True,33,97.6,PV GSU EQ,0.9601,20,1.0636,36,0
-"plant, bus 39",T 20-34,branch,True,34,95.2,PV GSU EQ,0.9413,20,1.0636,36,0
-"plant, bus 39",L 21-22,branch,True,,161.8,L 23-24,0.9774,20,1.0636,36,1
-"plant, bus 39",L 22-23,branch,True,,91.8,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",T 22-35,branch,True,35,97.4,PV GSU EQ,0.9731,8,1.0636,36,0
-"plant, bus 39",L 23-24,branch,True,,113.5,L 16-21,0.982,31,1.0636,36,0
+"plant, bus 39",L 7-8,branch,True,,91.8,PV GSU EQ,0.9904,20,1.0595,25,0
+"plant, bus 39",L 8-9,branch,True,,92.7,PV GSU EQ,0.9721,8,1.0615,9,0
+"plant, bus 39",L 9-39,branch,True,,91.9,PV GSU EQ,0.9903,20,1.0589,25,0
+"plant, bus 39",L 10-11,branch,True,,109.6,L 10-13,0.9869,8,1.059,25,0
+"plant, bus 39",L 10-13,branch,True,,115.3,L 6-11,0.9895,20,1.0588,25,0
+"plant, bus 39",T 10-32,branch,True,32,95.9,PV GSU EQ,0.9547,12,1.0558,25,0
+"plant, bus 39",T 12-11,branch,True,,91.8,PV GSU EQ,0.9779,12,1.0597,25,0
+"plant, bus 39",T 12-13,branch,True,,91.7,PV GSU EQ,0.9763,12,1.0598,25,0
+"plant, bus 39",L 13-14,branch,True,,133.5,L 6-11,0.9897,20,1.0588,25,1
+"plant, bus 39",L 14-15,branch,True,,91.9,PV GSU EQ,0.9905,20,1.0592,25,0
+"plant, bus 39",L 15-16,branch,True,,91.5,PV GSU EQ,0.9329,15,1.0578,25,0
+"plant, bus 39",L 16-17,branch,True,,91.8,PV GSU EQ,0.9886,20,1.0589,25,0
+"plant, bus 39",L 16-19,branch,True,19 20 33 34,95.9,PV GSU EQ,0.9816,8,1.0566,25,0
+"plant, bus 39",L 16-21,branch,True,,114.5,L 23-24,0.9872,20,1.0588,25,0
+"plant, bus 39",L 16-24,branch,True,,93.1,PV GSU EQ,0.9871,20,1.0796,24,0
+"plant, bus 39",L 17-18,branch,True,,96.4,L 2-25,0.991,20,1.0594,25,0
+"plant, bus 39",L 17-27,branch,True,,91.3,PV GSU EQ,0.9889,20,1.0604,25,0
+"plant, bus 39",T 19-20,branch,True,20 34,105.4,L 16-19,0.9963,8,1.0597,25,0
+"plant, bus 39",T 19-33,branch,True,33,97.6,PV GSU EQ,0.9601,20,1.0557,25,0
+"plant, bus 39",T 20-34,branch,True,34,95.2,PV GSU EQ,0.9413,20,1.0566,25,0
+"plant, bus 39",L 21-22,branch,True,,161.8,L 23-24,0.9774,20,1.0562,25,1
+"plant, bus 39",L 22-23,branch,True,,91.8,PV GSU EQ,0.9902,20,1.0597,25,0
+"plant, bus 39",T 22-35,branch,True,35,97.4,PV GSU EQ,0.9731,8,1.0556,25,0
+"plant, bus 39",L 23-24,branch,True,,113.5,L 16-21,0.9867,20,1.0587,25,0
 "plant, bus 39",T 23-36,branch,True,36,93.4,PV GSU EQ,0.9798,8,1.057,25,0
-"plant, bus 39",L 25-26,branch,True,,97.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",T 25-37,branch,True,37,95.4,PV GSU EQ,0.98,8,1.0636,36,0
-"plant, bus 39",L 26-27,branch,True,,144.0,L 2-25,0.982,31,1.0636,36,2
-"plant, bus 39",L 26-28,branch,True,,99.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 26-29,branch,True,,100.0,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",L 28-29,branch,True,,100.0,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",T 29-38,branch,True,38,100.0,ES GSU EQ,0.9605,7,1.0636,36,0
-"plant, bus 39",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,76.4,L 16-19,0.982,31,1.0636,36,0
-"plant, bus 39",PSU T1,branch,True,888002 888003 888004 888005 888006,76.4,L 16-19,0.982,31,1.0636,36,0
-"plant, bus 39",PV COLLECTOR EQ,branch,True,888003 888004,90.7,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",PV GSU EQ,branch,True,888004,90.9,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",ES COLLECTOR EQ,branch,True,888005 888006,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",ES GSU EQ,branch,True,888006,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",G 30 hydro,gen,True,,99.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",G 32 nuke02,gen,True,,99.5,PV GSU EQ,0.9206,32,1.0636,36,0
-"plant, bus 39",G 33 fossil02,gen,True,,98.7,PV GSU EQ,0.954,33,1.0636,36,0
-"plant, bus 39",G 34 fossil01,gen,True,,96.4,PV GSU EQ,0.9334,34,1.0636,36,0
-"plant, bus 39",G 35 nuke03,gen,True,,98.7,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",G 36 fossil04,gen,True,,94.2,PV GSU EQ,0.982,31,1.0589,25,0
-"plant, bus 39",G 37 nuke04,gen,True,,96.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",G 38 nuke05,gen,True,,100.9,L 16-19,0.982,31,1.0636,36,0
-"plant, bus 39",G 888004 SOLAR,gen,True,,90.7,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, bus 39",G 888006 BESS,gen,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",N-0 (base),base,True,,98.3,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 1-2,branch,True,,101.9,L 2-3,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 1-39,branch,True,,97.0,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 2-3,branch,True,,96.5,L 26-27,0.982,31,1.0653,2,0
-"plant, proportional, POI 1.04",L 2-25,branch,True,,109.6,L 26-27,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 2-30,branch,True,30,91.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 3-4,branch,True,,102.3,PSU T1,0.9809,4,1.0636,36,0
-"plant, proportional, POI 1.04",L 3-18,branch,True,,97.9,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 4-5,branch,True,,96.5,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 4-14,branch,True,,101.2,L 6-11,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 5-6,branch,True,,97.0,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 5-8,branch,True,,98.0,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 6-7,branch,True,,97.3,PSU T1,0.9729,7,1.0636,36,0
-"plant, proportional, POI 1.04",L 6-11,branch,True,,103.2,L 4-14,0.982,31,1.0636,36,0
+"plant, bus 39",L 25-26,branch,True,,97.7,PV GSU EQ,0.9905,20,1.0571,25,0
+"plant, bus 39",T 25-37,branch,True,37,95.4,PV GSU EQ,0.98,8,1.0526,26,0
+"plant, bus 39",L 26-27,branch,True,,144.0,L 2-25,0.9847,20,1.0611,25,2
+"plant, bus 39",L 26-28,branch,True,,99.5,PV GSU EQ,0.9906,20,1.0598,25,0
+"plant, bus 39",L 26-29,branch,True,,100.0,ES GSU EQ,0.9903,20,1.0581,25,0
+"plant, bus 39",L 28-29,branch,True,,100.0,ES GSU EQ,0.9899,20,1.0568,25,0
+"plant, bus 39",T 29-38,branch,True,38,100.0,ES GSU EQ,0.9605,7,1.0477,26,0
+"plant, bus 39",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,76.4,L 16-19,0.9905,20,1.0572,25,0
+"plant, bus 39",PSU T1,branch,True,888002 888003 888004 888005 888006,76.4,L 16-19,0.9905,20,1.0572,25,0
+"plant, bus 39",PV COLLECTOR EQ,branch,True,888003 888004,90.7,ES GSU EQ,0.9906,20,1.0581,25,0
+"plant, bus 39",PV GSU EQ,branch,True,888004,90.9,ES GSU EQ,0.9906,20,1.0581,25,0
+"plant, bus 39",ES COLLECTOR EQ,branch,True,888005 888006,91.5,PV GSU EQ,0.9907,20,1.0593,25,0
+"plant, bus 39",ES GSU EQ,branch,True,888006,91.5,PV GSU EQ,0.9907,20,1.0593,25,0
+"plant, bus 39",G 30 hydro,gen,True,,99.5,PV GSU EQ,0.9873,20,1.0526,26,0
+"plant, bus 39",G 32 nuke02,gen,True,,99.5,PV GSU EQ,0.9707,12,1.0571,25,0
+"plant, bus 39",G 33 fossil02,gen,True,,98.7,PV GSU EQ,0.9621,20,1.0578,25,0
+"plant, bus 39",G 34 fossil01,gen,True,,96.4,PV GSU EQ,0.9418,20,1.0581,25,0
+"plant, bus 39",G 35 nuke03,gen,True,,98.7,PV GSU EQ,0.9835,20,1.0578,25,0
+"plant, bus 39",G 36 fossil04,gen,True,,94.2,PV GSU EQ,0.9882,20,1.0589,25,0
+"plant, bus 39",G 37 nuke04,gen,True,,96.4,PV GSU EQ,0.9877,20,1.0526,26,0
+"plant, bus 39",G 38 nuke05,gen,True,,100.9,L 16-19,0.9848,20,1.0526,26,0
+"plant, bus 39",G 888004 SOLAR,gen,True,,90.7,ES GSU EQ,0.99,20,1.0584,25,0
+"plant, bus 39",G 888006 BESS,gen,True,,91.5,PV GSU EQ,0.9904,20,1.0594,25,0
+"plant, proportional, POI 1.04",N-0 (base),base,True,,98.3,PSU T1,0.9909,20,1.0543,25,0
+"plant, proportional, POI 1.04",L 1-2,branch,True,,101.9,L 2-3,0.9903,20,1.0527,25,0
+"plant, proportional, POI 1.04",L 1-39,branch,True,,97.0,PSU T1,0.9907,20,1.0534,25,0
+"plant, proportional, POI 1.04",L 2-3,branch,True,,96.5,L 26-27,0.9871,20,1.0653,2,0
+"plant, proportional, POI 1.04",L 2-25,branch,True,,109.6,L 26-27,0.9906,20,1.0549,2,0
+"plant, proportional, POI 1.04",T 2-30,branch,True,30,91.4,PV GSU EQ,0.9882,8,1.0482,22,0
+"plant, proportional, POI 1.04",L 3-4,branch,True,,102.3,PSU T1,0.9809,4,1.0575,25,0
+"plant, proportional, POI 1.04",L 3-18,branch,True,,97.9,PSU T1,0.9906,20,1.054,25,0
+"plant, proportional, POI 1.04",L 4-5,branch,True,,96.5,PSU T1,0.9902,20,1.0533,25,0
+"plant, proportional, POI 1.04",L 4-14,branch,True,,101.2,L 6-11,0.9905,4,1.053,25,0
+"plant, proportional, POI 1.04",L 5-6,branch,True,,97.0,PSU T1,0.9889,8,1.0544,25,0
+"plant, proportional, POI 1.04",L 5-8,branch,True,,98.0,PSU T1,0.9831,8,1.0541,25,0
+"plant, proportional, POI 1.04",L 6-7,branch,True,,97.3,PSU T1,0.9729,7,1.0537,25,0
+"plant, proportional, POI 1.04",L 6-11,branch,True,,103.2,L 4-14,0.9895,8,1.0536,25,0
 "plant, proportional, POI 1.04",T 6-31,branch,False,swing bus islanded,,,,,,,
-"plant, proportional, POI 1.04",L 7-8,branch,True,,98.0,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 8-9,branch,True,,96.5,PSU T1,0.9726,8,1.0636,36,0
-"plant, proportional, POI 1.04",L 9-39,branch,True,,97.8,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 10-11,branch,True,,105.8,L 10-13,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 10-13,branch,True,,109.1,L 6-11,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 10-32,branch,True,32,92.3,PSU T1,0.9567,12,1.0636,36,0
-"plant, proportional, POI 1.04",T 12-11,branch,True,,98.1,PSU T1,0.9784,12,1.0636,36,0
-"plant, proportional, POI 1.04",T 12-13,branch,True,,98.4,PSU T1,0.9771,12,1.0636,36,0
-"plant, proportional, POI 1.04",L 13-14,branch,True,,128.8,L 6-11,0.982,31,1.0636,36,1
-"plant, proportional, POI 1.04",L 14-15,branch,True,,97.2,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 15-16,branch,True,,100.5,PSU T1,0.9352,15,1.0636,36,0
-"plant, proportional, POI 1.04",L 16-17,branch,True,,95.7,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 16-19,branch,True,19 20 33 34,91.8,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 16-21,branch,True,,107.4,L 23-24,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 16-24,branch,True,,95.3,PSU T1,0.982,31,1.08,24,0
-"plant, proportional, POI 1.04",L 17-18,branch,True,,100.8,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 17-27,branch,True,,96.2,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 19-20,branch,True,20 34,101.8,L 16-19,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 19-33,branch,True,33,91.3,PV GSU EQ,0.9581,20,1.0636,36,0
-"plant, proportional, POI 1.04",T 20-34,branch,True,34,92.2,PSU T1,0.9396,20,1.0636,36,0
-"plant, proportional, POI 1.04",L 21-22,branch,True,,154.5,L 23-24,0.9786,20,1.0636,36,1
-"plant, proportional, POI 1.04",L 22-23,branch,True,,97.8,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 22-35,branch,True,35,91.4,PV GSU EQ,0.9754,7,1.0636,36,0
-"plant, proportional, POI 1.04",L 23-24,branch,True,,106.4,L 16-21,0.982,31,1.0636,36,0
+"plant, proportional, POI 1.04",L 7-8,branch,True,,98.0,PSU T1,0.9908,20,1.0541,25,0
+"plant, proportional, POI 1.04",L 8-9,branch,True,,96.5,PSU T1,0.9726,8,1.0615,9,0
+"plant, proportional, POI 1.04",L 9-39,branch,True,,97.8,PSU T1,0.9906,20,1.054,25,0
+"plant, proportional, POI 1.04",L 10-11,branch,True,,105.8,L 10-13,0.9889,8,1.0537,25,0
+"plant, proportional, POI 1.04",L 10-13,branch,True,,109.1,L 6-11,0.9899,20,1.0545,25,0
+"plant, proportional, POI 1.04",T 10-32,branch,True,32,92.3,PSU T1,0.9567,12,1.0521,25,0
+"plant, proportional, POI 1.04",T 12-11,branch,True,,98.1,PSU T1,0.9784,12,1.0542,25,0
+"plant, proportional, POI 1.04",T 12-13,branch,True,,98.4,PSU T1,0.9771,12,1.0543,25,0
+"plant, proportional, POI 1.04",L 13-14,branch,True,,128.8,L 6-11,0.99,20,1.0544,25,1
+"plant, proportional, POI 1.04",L 14-15,branch,True,,97.2,PSU T1,0.9906,20,1.0535,25,0
+"plant, proportional, POI 1.04",L 15-16,branch,True,,100.5,PSU T1,0.9352,15,1.054,22,0
+"plant, proportional, POI 1.04",L 16-17,branch,True,,95.7,PSU T1,0.9904,20,1.0531,25,0
+"plant, proportional, POI 1.04",L 16-19,branch,True,19 20 33 34,91.8,PSU T1,0.9843,8,1.0528,25,0
+"plant, proportional, POI 1.04",L 16-21,branch,True,,107.4,L 23-24,0.9878,20,1.0546,25,0
+"plant, proportional, POI 1.04",L 16-24,branch,True,,95.3,PSU T1,0.9874,20,1.08,24,0
+"plant, proportional, POI 1.04",L 17-18,branch,True,,100.8,PSU T1,0.991,20,1.0541,25,0
+"plant, proportional, POI 1.04",L 17-27,branch,True,,96.2,PSU T1,0.9904,20,1.0557,25,0
+"plant, proportional, POI 1.04",T 19-20,branch,True,20 34,101.8,L 16-19,0.9979,8,1.0544,25,0
+"plant, proportional, POI 1.04",T 19-33,branch,True,33,91.3,PV GSU EQ,0.9581,20,1.0516,25,0
+"plant, proportional, POI 1.04",T 20-34,branch,True,34,92.2,PSU T1,0.9396,20,1.0526,25,0
+"plant, proportional, POI 1.04",L 21-22,branch,True,,154.5,L 23-24,0.9786,20,1.0529,25,1
+"plant, proportional, POI 1.04",L 22-23,branch,True,,97.8,PSU T1,0.9905,20,1.0542,25,0
+"plant, proportional, POI 1.04",T 22-35,branch,True,35,91.4,PV GSU EQ,0.9754,7,1.0516,25,0
+"plant, proportional, POI 1.04",L 23-24,branch,True,,106.4,L 16-21,0.9872,20,1.0545,25,0
 "plant, proportional, POI 1.04",T 23-36,branch,True,36,94.5,PSU T1,0.9819,8,1.053,25,0
-"plant, proportional, POI 1.04",L 25-26,branch,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 25-37,branch,True,37,92.0,PSU T1,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 26-27,branch,True,,135.3,L 2-25,0.982,31,1.0636,36,2
-"plant, proportional, POI 1.04",L 26-28,branch,True,,91.4,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 26-29,branch,True,,92.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",L 28-29,branch,True,,93.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",T 29-38,branch,True,38,98.9,L 4-5,0.9665,7,1.0636,36,0
-"plant, proportional, POI 1.04",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,73.6,T 10-32,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",PSU T1,branch,True,888002 888003 888004 888005 888006,73.6,T 10-32,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",PV COLLECTOR EQ,branch,True,888003 888004,102.4,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",PV GSU EQ,branch,True,888004,102.3,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",ES COLLECTOR EQ,branch,True,888005 888006,102.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",ES GSU EQ,branch,True,888006,102.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 30 hydro,gen,True,,91.3,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 32 nuke02,gen,True,,100.7,L 2-3,0.9217,32,1.0636,36,0
-"plant, proportional, POI 1.04",G 33 fossil02,gen,True,,98.4,L 2-3,0.9522,33,1.0636,36,0
-"plant, proportional, POI 1.04",G 34 fossil01,gen,True,,92.3,L 2-3,0.9321,34,1.0636,36,0
-"plant, proportional, POI 1.04",G 35 nuke03,gen,True,,99.3,L 2-3,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 36 fossil04,gen,True,,94.2,L 2-3,0.982,31,1.0547,25,0
-"plant, proportional, POI 1.04",G 37 nuke04,gen,True,,91.5,PV GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 38 nuke05,gen,True,,93.4,L 16-19,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 888004 SOLAR,gen,True,,102.3,ES GSU EQ,0.982,31,1.0636,36,0
-"plant, proportional, POI 1.04",G 888006 BESS,gen,True,,102.5,PV GSU EQ,0.982,31,1.0636,36,0
+"plant, proportional, POI 1.04",L 25-26,branch,True,,91.5,PV GSU EQ,0.9909,20,1.0572,25,0
+"plant, proportional, POI 1.04",T 25-37,branch,True,37,92.0,PSU T1,0.9827,8,1.0495,2,0
+"plant, proportional, POI 1.04",L 26-27,branch,True,,135.3,L 2-25,0.9861,20,1.0576,25,2
+"plant, proportional, POI 1.04",L 26-28,branch,True,,91.4,PV GSU EQ,0.9909,20,1.0552,25,0
+"plant, proportional, POI 1.04",L 26-29,branch,True,,92.3,PV GSU EQ,0.991,20,1.0552,25,0
+"plant, proportional, POI 1.04",L 28-29,branch,True,,93.5,PV GSU EQ,0.991,20,1.0551,25,0
+"plant, proportional, POI 1.04",T 29-38,branch,True,38,98.9,L 4-5,0.9665,7,1.0479,2,0
+"plant, proportional, POI 1.04",GEN TIE 26-888001,branch,True,888001 888002 888003 888004 888005 888006,73.6,T 10-32,0.9914,20,1.0573,25,0
+"plant, proportional, POI 1.04",PSU T1,branch,True,888002 888003 888004 888005 888006,73.6,T 10-32,0.9914,20,1.0574,25,0
+"plant, proportional, POI 1.04",PV COLLECTOR EQ,branch,True,888003 888004,102.4,ES GSU EQ,0.9913,20,1.0566,25,0
+"plant, proportional, POI 1.04",PV GSU EQ,branch,True,888004,102.3,ES GSU EQ,0.9913,20,1.0568,25,0
+"plant, proportional, POI 1.04",ES COLLECTOR EQ,branch,True,888005 888006,102.5,PV GSU EQ,0.9908,20,1.053,25,0
+"plant, proportional, POI 1.04",ES GSU EQ,branch,True,888006,102.5,PV GSU EQ,0.9908,20,1.0531,25,0
+"plant, proportional, POI 1.04",G 30 hydro,gen,True,,91.3,PV GSU EQ,0.9879,20,1.0475,22,0
+"plant, proportional, POI 1.04",G 32 nuke02,gen,True,,100.7,L 2-3,0.972,12,1.0535,25,0
+"plant, proportional, POI 1.04",G 33 fossil02,gen,True,,98.4,L 2-3,0.9607,20,1.0538,25,0
+"plant, proportional, POI 1.04",G 34 fossil01,gen,True,,92.3,L 2-3,0.9405,20,1.0541,25,0
+"plant, proportional, POI 1.04",G 35 nuke03,gen,True,,99.3,L 2-3,0.9838,20,1.0538,25,0
+"plant, proportional, POI 1.04",G 36 fossil04,gen,True,,94.2,L 2-3,0.9885,20,1.0547,25,0
+"plant, proportional, POI 1.04",G 37 nuke04,gen,True,,91.5,PV GSU EQ,0.9884,20,1.0507,2,0
+"plant, proportional, POI 1.04",G 38 nuke05,gen,True,,93.4,L 16-19,0.9859,20,1.0501,2,0
+"plant, proportional, POI 1.04",G 888004 SOLAR,gen,True,,102.3,ES GSU EQ,0.9911,20,1.057,25,0
+"plant, proportional, POI 1.04",G 888006 BESS,gen,True,,102.5,PV GSU EQ,0.9906,20,1.0531,25,0
