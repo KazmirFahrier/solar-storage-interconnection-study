@@ -138,7 +138,7 @@ def main() -> int:
         f"tap 1.05 plus a 20 MVAr switched capacitor (2 x 10 MVAr) at the collector bus meets 0.95 pf both ways "
         f"with inverter terminals inside 0.90-1.10 pu.",
         f"Reference stability check (classical machines): {cct_text} A fault at bus 26 or 29 cleared by opening line 26-29 is unstable at 5-cycle clearing before the plant "
-        "and stable with it, because the plant's MW displace synchronous output. PSS/E runs with the WECC generic "
+        "and stable with it (under one cycle of margin for the bus 29 fault), because the plant's MW displace synchronous output. PSS/E runs with the WECC generic "
         "plant models will confirm or replace these numbers.",
     ]
     for b in bullets:

@@ -45,7 +45,7 @@ columns to the memo, comparison table and report automatically.
   against 65 MVAr for 0.95 pf lagging. Main transformer tap 1.05 plus a 20 MVAr switched capacitor (2 x 10 MVAr) at
   the collector bus meets 0.95 pf both ways with inverter terminals inside 0.90-1.10 pu.
 - **Stability (classical machines):** flat runs hold every machine within 0.04 MW over 20 s. With 5-cycle normal
-  clearing, faults on line 26-29 are unstable before the plant and stable with it. The plant lowers one critical clearing time
+  clearing, faults on line 26-29 are unstable before the plant and stable with it, with less than one cycle of margin for the bus 29 fault. The plant lowers one critical clearing time
   (bus 2 fault, line 2-25: 10.0 to 9.7 cycles) and raises the others.
 
 ## How to run
