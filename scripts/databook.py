@@ -13,7 +13,7 @@ import model as M
 from write_dyr import MACH, REGCA1, reeca1, repca1
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "TP-00_data_book.xlsx"
+OUT = ROOT / "data" / "TP-00_data_book.xlsx"
 HEAD = PatternFill("solid", fgColor="DCE9F9")
 
 
