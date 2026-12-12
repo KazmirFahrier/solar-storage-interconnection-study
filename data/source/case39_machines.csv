@@ -1,0 +1,11 @@
+bus,H_s_on_100MVA,Xd_prime_pu_on_100MVA,D,source
+30,42.0,0.031,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=8.40, xd1=0.310 on 1000 MVA)"
+31,30.3,0.0697,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=6.06, xd1=0.697 on 1000 MVA)"
+32,35.8,0.0531,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=7.16, xd1=0.531 on 1000 MVA)"
+33,28.6,0.0436,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=5.72, xd1=0.436 on 1000 MVA)"
+34,26.0,0.132,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=5.20, xd1=1.320 on 1000 MVA)"
+35,34.8,0.050,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=6.96, xd1=0.500 on 1000 MVA)"
+36,26.4,0.049,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=5.28, xd1=0.490 on 1000 MVA)"
+37,24.3,0.057,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=4.86, xd1=0.570 on 1000 MVA)"
+38,34.5,0.057,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=6.90, xd1=0.570 on 1000 MVA)"
+39,500.0,0.006,0,"Pai (1989) via ANDES ieee39_full.xlsx (M=100, xd1=0.060 on 1000 MVA)"

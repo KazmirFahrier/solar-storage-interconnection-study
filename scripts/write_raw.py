@@ -14,6 +14,7 @@ from pathlib import Path
 
 from model import BASE_MVA, Case, load_case39, plant_case, test_system
 from powerflow import solve, solved_case
+from write_dyr import MACH
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "psse"
@@ -52,7 +53,9 @@ def raw_text(case: Case, title2: str) -> str:
     qtot = sum(g.qmax for g in regs) or 1.0
     for g in case.gens:
         if g.kind == "sync":
-            zx, ireg, vs, rmpct, wmod = 0.0, 0, g.vg, 100.0, 0
+            # GENCLS reads X'd from the machine source impedance
+            zx = MACH.get(g.bus, (0, 1e-4))[1]
+            ireg, vs, rmpct, wmod = 0, g.vg, 100.0, 0
         else:
             # Inverter-based: ZSORCE reactance set large (current source).
             zx = 9999.0

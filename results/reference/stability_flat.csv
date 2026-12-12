@@ -1,0 +1,3 @@
+case,max_drift_mw,passes
+pre-plant,0.0,True
+plant,0.0362,True
