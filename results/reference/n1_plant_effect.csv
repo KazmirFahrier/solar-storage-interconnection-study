@@ -1,0 +1,226 @@
+case,contingency,kind,element,value,limit,mva,rate_a,before,plant_caused
+"plant, proportional",N-0 (base),voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 1-2,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 1-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 2-3,voltage,bus 2,1.0737,1.06,,,1.0711,False
+"plant, proportional",L 2-3,voltage,bus 25,1.0702,1.06,,,1.0642,True
+"plant, proportional",L 2-3,voltage,bus 30,1.0704,1.06,,,1.0679,False
+"plant, proportional",L 2-3,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 2-25,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 2-30,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 3-4,voltage,bus 25,1.066,1.06,,,1.0703,False
+"plant, proportional",L 3-4,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 3-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 4-5,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 4-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 5-6,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 5-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 6-7,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 6-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 7-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 8-9,voltage,bus 9,1.0615,1.06,,,1.0615,False
+"plant, proportional",L 8-9,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 9-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 10-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 10-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 10-32,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 12-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 12-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 13-14,thermal,L 6-11,128.7,120,617.9,480.0,133.5,False
+"plant, proportional",L 13-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 14-15,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 15-16,voltage,bus 15,0.9367,0.94,,,0.9369,False
+"plant, proportional",L 15-16,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 16-17,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 16-19,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 16-21,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 16-24,voltage,bus 24,1.0806,1.06,,,1.0797,False
+"plant, proportional",L 16-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 17-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 17-27,voltage,bus 25,1.0606,1.06,,,,True
+"plant, proportional",L 17-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 19-20,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 19-33,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 20-34,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 21-22,thermal,L 23-24,154.3,120,926.1,600.0,161.9,False
+"plant, proportional",L 21-22,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 22-23,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 22-35,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 23-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 25-26,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 25-37,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 26-27,thermal,L 2-3,127.0,120,635.2,500.0,,True
+"plant, proportional",L 26-27,thermal,L 2-25,134.4,120,672.2,500.0,,True
+"plant, proportional",L 26-27,voltage,bus 25,1.0617,1.06,,,1.0701,False
+"plant, proportional",L 26-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 26-28,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 26-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",L 28-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",T 29-38,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",GEN TIE 26-888001,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",PSU T1,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",PV COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",PV GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",ES COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",ES GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 30 hydro,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 32 nuke02,voltage,bus 32,0.9235,0.94,,,0.9222,False
+"plant, proportional",G 32 nuke02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 33 fossil02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 34 fossil01,voltage,bus 34,0.9358,0.94,,,0.9325,False
+"plant, proportional",G 34 fossil01,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 35 nuke03,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 37 nuke04,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 38 nuke05,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 888004 SOLAR,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional",G 888006 BESS,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",N-0 (base),voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 1-2,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 1-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 2-3,voltage,bus 2,1.0663,1.06,,,1.0711,False
+"plant, bus 39",L 2-3,voltage,bus 25,1.0675,1.06,,,1.0642,False
+"plant, bus 39",L 2-3,voltage,bus 30,1.0633,1.06,,,1.0679,False
+"plant, bus 39",L 2-3,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 2-25,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 2-30,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 3-4,voltage,bus 25,1.0646,1.06,,,1.0703,False
+"plant, bus 39",L 3-4,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 3-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 4-5,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 4-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 5-6,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 5-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 6-7,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 6-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 7-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 8-9,voltage,bus 9,1.0615,1.06,,,1.0615,False
+"plant, bus 39",L 8-9,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 9-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 10-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 10-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 10-32,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 12-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 12-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 13-14,thermal,L 6-11,133.5,120,641.0,480.0,133.5,False
+"plant, bus 39",L 13-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 14-15,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 15-16,voltage,bus 15,0.9329,0.94,,,0.9369,False
+"plant, bus 39",L 15-16,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 16-17,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 16-19,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 16-21,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 16-24,voltage,bus 24,1.0796,1.06,,,1.0797,False
+"plant, bus 39",L 16-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 17-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 17-27,voltage,bus 25,1.0604,1.06,,,,True
+"plant, bus 39",L 17-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 19-20,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 19-33,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 20-34,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 21-22,thermal,L 23-24,161.8,120,971.0,600.0,161.9,False
+"plant, bus 39",L 21-22,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 22-23,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 22-35,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 23-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 25-26,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 25-37,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 26-27,thermal,L 2-3,120.1,120,600.7,500.0,,True
+"plant, bus 39",L 26-27,thermal,L 2-25,144.0,120,720.2,500.0,,True
+"plant, bus 39",L 26-27,voltage,bus 25,1.0611,1.06,,,1.0701,False
+"plant, bus 39",L 26-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 26-28,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 26-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",L 28-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",T 29-38,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",GEN TIE 26-888001,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",PSU T1,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",PV COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",PV GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",ES COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",ES GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 30 hydro,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 32 nuke02,voltage,bus 32,0.9206,0.94,,,0.9222,False
+"plant, bus 39",G 32 nuke02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 33 fossil02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 34 fossil01,voltage,bus 34,0.9334,0.94,,,0.9325,False
+"plant, bus 39",G 34 fossil01,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 35 nuke03,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 37 nuke04,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 38 nuke05,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 888004 SOLAR,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, bus 39",G 888006 BESS,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",N-0 (base),voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 1-2,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 1-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 2-3,voltage,bus 2,1.0653,1.06,,,1.0711,False
+"plant, proportional, POI 1.04",L 2-3,voltage,bus 25,1.0609,1.06,,,1.0642,False
+"plant, proportional, POI 1.04",L 2-3,voltage,bus 30,1.0624,1.06,,,1.0679,False
+"plant, proportional, POI 1.04",L 2-3,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 2-25,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 2-30,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 3-4,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 3-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 4-5,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 4-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 5-6,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 5-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 6-7,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 6-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 7-8,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 8-9,voltage,bus 9,1.0615,1.06,,,1.0615,False
+"plant, proportional, POI 1.04",L 8-9,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 9-39,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 10-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 10-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 10-32,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 12-11,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 12-13,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 13-14,thermal,L 6-11,128.8,120,618.0,480.0,133.5,False
+"plant, proportional, POI 1.04",L 13-14,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 14-15,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 15-16,voltage,bus 15,0.9352,0.94,,,0.9369,False
+"plant, proportional, POI 1.04",L 15-16,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 16-17,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 16-19,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 16-21,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 16-24,voltage,bus 24,1.08,1.06,,,1.0797,False
+"plant, proportional, POI 1.04",L 16-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 17-18,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 17-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 19-20,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 19-33,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 20-34,voltage,bus 20,0.9396,0.94,,,,True
+"plant, proportional, POI 1.04",T 20-34,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 21-22,thermal,L 23-24,154.5,120,927.1,600.0,161.9,False
+"plant, proportional, POI 1.04",L 21-22,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 22-23,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 22-35,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 23-24,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 25-26,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 25-37,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 26-27,thermal,L 2-3,126.6,120,632.9,500.0,,True
+"plant, proportional, POI 1.04",L 26-27,thermal,L 2-25,135.3,120,676.3,500.0,,True
+"plant, proportional, POI 1.04",L 26-27,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 26-27,plant voltage,bus 888004,0.8849,0.9,,,,True
+"plant, proportional, POI 1.04",L 26-27,plant voltage,bus 888006,0.8798,0.9,,,,True
+"plant, proportional, POI 1.04",L 26-28,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 26-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",L 28-29,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",T 29-38,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",GEN TIE 26-888001,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",PSU T1,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",PV COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",PV GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",ES COLLECTOR EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",ES GSU EQ,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 30 hydro,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 32 nuke02,voltage,bus 32,0.9217,0.94,,,0.9222,False
+"plant, proportional, POI 1.04",G 32 nuke02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 33 fossil02,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 34 fossil01,voltage,bus 34,0.9321,0.94,,,0.9325,False
+"plant, proportional, POI 1.04",G 34 fossil01,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 35 nuke03,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 37 nuke04,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 38 nuke05,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 888004 SOLAR,voltage,bus 36,1.0636,1.06,,,1.0636,False
+"plant, proportional, POI 1.04",G 888006 BESS,voltage,bus 36,1.0636,1.06,,,1.0636,False
