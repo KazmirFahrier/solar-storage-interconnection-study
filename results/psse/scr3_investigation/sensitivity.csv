@@ -1,0 +1,32 @@
+case,change,scr3_init_ok,scr3_v_poi_pre,scr3_recovery_s,scr3_v_poi_end,scr3_vt_pv_end,scr3_p_pre,scr3_p_end,scr3_v_max_after,scr3_v_swing_last5s,scr3_passes,scr10_init_ok,scr10_v_poi_pre,scr10_recovery_s,scr10_v_poi_end,scr10_vt_pv_end,scr10_p_pre,scr10_p_end,scr10_v_max_after,scr10_v_swing_last5s,scr10_passes,flat20_max_mw,scr3_outcome,scr10_outcome
+base,none,True,0.9645,never,0.8889,0.8884,203.3,191.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+half_step,time step 1/480 s (numerical check),True,0.9645,never,0.896,0.8921,203.3,182.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,203.1,1.067,0.0,True,unchanged (test system only),stuck below 0.9 pu,full recovery
+vup_1.2,Vup 1.1 -> 1.2,True,0.9645,0.0,0.9256,0.898,203.3,101.6,1.125,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,203.0,1.067,0.0,True,0.0023,"voltage only, power lost",full recovery
+vdip_0.88,Vdip 0.9 -> 0.88,True,0.9645,never,0.8752,0.8774,203.3,201.9,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+vdip_0.85,Vdip 0.9 -> 0.85,True,0.9645,18.834,0.9035,0.9162,203.3,204.2,1.126,0.13876,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,keeps oscillating,full recovery
+vdip_0.80,Vdip 0.9 -> 0.80,True,0.9645,18.834,0.9035,0.9162,203.3,204.2,1.126,0.13876,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,keeps oscillating,full recovery
+vdip_0.50,Vdip 0.9 -> 0.50,True,0.9645,18.834,0.9035,0.9162,203.3,204.2,1.126,0.13876,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,keeps oscillating,full recovery
+kqv_0,Kqv 2 -> 0,True,0.9645,0.0,1.1191,1.2001,203.3,50.8,1.123,0.0,True,True,0.9901,0.0,1.0666,1.2004,203.3,0.0,1.07,0.0,True,0.0023,"voltage only, power lost","voltage only, power lost"
+kqv_1,Kqv 2 -> 1,True,0.9645,0.0,0.9209,0.8878,203.3,93.2,1.124,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,203.0,1.067,0.0,True,0.0023,"voltage only, power lost",full recovery
+kqv_4,Kqv 2 -> 4,True,0.9645,18.751,0.9993,1.0547,203.3,205.5,1.126,0.13249,False,True,0.9901,0.0,0.9901,0.9999,203.3,202.9,1.066,0.0,True,0.0023,keeps oscillating,full recovery
+rrpwr_1.4,Rrpwr 10 -> 1.4,True,0.9645,never,0.8524,0.8499,203.3,206.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0002,203.3,203.3,1.067,1e-05,True,0.0023,stuck below 0.9 pu,full recovery
+volim_1.3,Volim 1.2 -> 1.3,True,0.9645,never,0.8913,0.8897,203.3,189.3,1.188,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.094,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+vfrz_0.7,Vfrz 0 -> 0.7,True,0.9645,never,0.8889,0.8884,203.3,191.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+vfrz_0.9,Vfrz 0 -> 0.9,True,0.9645,never,0.8889,0.8884,203.3,191.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+vs_1.03,inverter terminal schedule 1.00 -> 1.03,True,0.9854,never,0.883,0.8888,203.3,202.2,1.126,0.0,False,True,1.0006,0.0,1.0006,1.03,203.3,203.0,1.067,1e-05,True,unchanged (test system only),stuck below 0.9 pu,full recovery
+vs_1.05,inverter terminal schedule 1.00 -> 1.05,True,0.9993,0.0,1.0408,1.1133,203.3,203.4,1.126,0.0,True,True,1.0076,0.0,1.0076,1.05,203.3,203.0,1.067,1e-05,True,unchanged (test system only),wrong operating point,full recovery
+tap_1.05,main transformer tap 1.00 -> 1.05,True,0.9945,0.0,0.9248,0.896,203.3,190.5,1.157,0.0,True,True,1.0055,0.0,1.0055,1.0,203.3,203.0,1.081,1e-05,True,unchanged (test system only),"voltage only, power lost",full recovery
+cap_20,20 MVAr collector capacitor in service,True,0.969,never,0.8925,0.8892,203.3,194.5,1.13,0.0,False,True,0.9924,0.0,0.9924,0.9999,203.3,203.0,1.069,0.0,True,unchanged (test system only),stuck below 0.9 pu,full recovery
+kp_12,plant Kp -> 12,True,0.9645,never,0.8835,0.8908,203.3,206.1,1.126,0.0,False,True,0.9901,0.0,0.9901,0.9999,203.3,202.9,1.067,1e-05,True,0.0023,stuck below 0.9 pu,full recovery
+kp_9,plant Kp -> 9,True,0.9645,never,0.8888,0.8964,203.3,202.0,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,1e-05,True,0.0023,stuck below 0.9 pu,full recovery
+kp_7,plant Kp -> 7,True,0.9645,0.0,0.9644,1.0002,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,1e-05,True,0.0023,full recovery,full recovery
+kp_6,plant Kp -> 6,True,0.9645,0.0,0.9644,0.9998,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,1e-05,True,0.0023,full recovery,full recovery
+kp_5,plant Kp -> 5,True,0.9645,0.0,0.9644,0.9997,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,1e-05,True,0.0023,full recovery,full recovery
+kp_4,plant Kp -> 4,True,0.9645,0.0,0.9644,0.9997,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0005,203.3,202.9,1.067,0.0,True,0.0023,full recovery,full recovery
+kp_3,plant Kp -> 3,True,0.9645,0.0,0.9644,1.0,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0023,203.3,202.9,1.067,0.0,True,0.0023,full recovery,full recovery
+kp_2,plant Kp -> 2,True,0.9645,0.0,0.9644,1.0016,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.001,203.3,202.9,1.067,0.0,True,0.0023,full recovery,full recovery
+kp_1,plant Kp -> 1,True,0.9645,0.0,0.9644,1.0009,203.3,202.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0007,203.3,202.9,1.067,0.0,True,0.0023,full recovery,full recovery
+ki_1,plant Ki 5 -> 1,True,0.9645,never,0.889,0.8885,203.3,191.8,1.126,0.0,False,True,0.9901,0.0,0.9901,0.9999,203.3,202.9,1.067,1e-05,True,0.0023,stuck below 0.9 pu,full recovery
+ki_0,plant Ki 5 -> 0,True,0.9645,never,0.889,0.8885,203.3,191.8,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,1e-05,True,0.0023,stuck below 0.9 pu,full recovery
+kc_0.05,plant Kc 0.02 -> 0.05,True,0.9645,never,0.8891,0.8875,203.3,190.2,1.126,0.0,False,True,0.9901,0.0,0.9901,1.0002,203.3,202.9,1.067,0.0,True,0.0023,stuck below 0.9 pu,full recovery
+dbd_0.10,dbd1/dbd2 -/+0.05 -> -/+0.10,True,0.9645,0.0,0.9128,0.8767,203.3,97.9,1.126,0.0,True,True,0.9901,0.0,0.9901,1.0,203.3,202.9,1.067,0.0,True,0.0023,"voltage only, power lost",full recovery
