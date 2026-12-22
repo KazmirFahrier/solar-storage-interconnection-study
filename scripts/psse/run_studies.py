@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import glob
 import os
+import re
 import sys
 import time
 
@@ -45,14 +46,15 @@ def _find_psse():
     hits = []
     for p in pats:
         hits += glob.glob(p)
-    ver = "%d%d" % sys.version_info[:2]
-    hits.sort(key=lambda h: (ver in h, h), reverse=True)
-    return hits
+    # only the folder built for this Python: another version's .pyc files do not load
+    ver = "PSSPY%d%d" % sys.version_info[:2]
+    hits = [h for h in hits if os.path.basename(h).upper() == ver]
+    hits.sort(key=lambda h: [int(x) for x in re.findall(r"\d+", os.path.dirname(h))], reverse=True)
+    return hits[:1]
 
 
 for h in _find_psse():
-    if h not in sys.path:
-        sys.path.insert(0, h)
+    sys.path.insert(0, h)
     binp = os.path.join(os.path.dirname(h), "PSSBIN")
     for d in (h, binp):
         if os.path.isdir(d):

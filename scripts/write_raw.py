@@ -62,7 +62,9 @@ def raw_text(case: Case, title2: str) -> str:
             ireg = g.vreg_bus
             vs = g.vsched if g.vreg_bus else g.vg
             rmpct = round(100.0 * g.qmax / qtot, 1) if g.vreg_bus else 100.0
-            wmod = 0
+            # renewable machine, limits from QT and QB; with 0 PSS/E will not attach
+            # REGCA1, REECA1, REECC1 or REPCA1
+            wmod = 1
         L.append(f"{g.bus:6d},'1 ',{g.pg:9.3f},{g.qg:9.3f},{g.qmax:9.3f},{g.qmin:9.3f},"
                  f"{vs:.5f},{ireg:6d},{g.mbase:8.2f},0.00000,{zx:.5f},0.00000,0.00000,1.00000,"
                  f"{g.status},{rmpct:6.1f},{g.pmax:9.3f},{g.pmin:9.3f},   1,1.0000,"

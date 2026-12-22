@@ -1,0 +1,40 @@
+Portfolio study of a public test system and a fictional plant. Not a study of any real project.
+PSS/E version: ('PSS(R)E Xplore                  ', 36, 7, 1, 'September 17, 2026            ', '2026_09_17_1737_a77d01c3                                                                                                            ')
+Python: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+started 2026-12-21 20:58:32
+pre N-0 converged=True losses=43.63 MW
+  pre T 6-31: swing bus islanded
+post N-0 converged=True losses=48.11 MW
+  post T 6-31: swing bus islanded
+post_bus39 N-0 converged=True losses=55.81 MW
+  post_bus39 T 6-31: swing bus islanded
+finished 2026-12-21 20:58:33
+Portfolio study of a public test system and a fictional plant. Not a study of any real project.
+PSS/E version: ('PSS(R)E Xplore                  ', 36, 7, 1, 'September 17, 2026            ', '2026_09_17_1737_a77d01c3                                                                                                            ')
+Python: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+started 2026-12-21 20:58:44
+flat_pre drift MW 0.00171661376953125
+flat_plant drift MW 0.002288818359375
+pre_f26_26_27 spread 89.83136415481567
+plant_f26_26_27 spread 84.69584035873413
+pre_f26_26_28 spread 109.4279146194458
+plant_f26_26_28 spread 95.95311307907104
+pre_f26_26_29 spread 12215.280090332031
+plant_f26_26_29 spread 104.53095042705536
+pre_f26_25_26 spread 90.83239889144897
+plant_f26_25_26 spread 81.90069818496704
+pre_f27_26_27 spread 80.01859712600708
+plant_f27_26_27 spread 80.10605955123901
+pre_f25_25_26 spread 73.48044538497925
+plant_f25_25_26 spread 70.83287048339844
+pre_f28_26_28 spread 103.19671154022217
+plant_f28_26_28 spread 93.23066759109497
+pre_f29_26_29 spread 15151.6396484375
+plant_f29_26_29 spread 116.91100662946701
+pre_f25_2_25 spread 106.24307435750961
+plant_f25_2_25 spread 102.42736101150513
+pre_f2_2_25 spread 97.39054203033447
+plant_f2_2_25 spread 96.01879787445068
+usability_scr3 POI voltage stays below 0.9 pu; at 20 s V 0.889 pu, plant 191.8 MW (203.3 before)
+usability_scr10 POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.990 pu, plant 202.9 MW (203.3 before)
+dynamics finished

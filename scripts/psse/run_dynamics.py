@@ -51,6 +51,8 @@ def setup(stem, dyr):
     check("ordr", psspy.ordr(0))
     check("fact", psspy.fact())
     check("tysl", psspy.tysl(0))
+    # channels outlive dyre_new; without this they pile up from run to run
+    check("delete channels", psspy.delete_all_plot_channels())
     ierr = psspy.dyre_new([1, 1, 1, 1], os.path.join(RAW, dyr), "", "", "")
     if ierr:
         raise RuntimeError("dyre_new %s ierr=%d" % (dyr, ierr))
@@ -98,7 +100,7 @@ def simulate(tag, stem, dyr, events, t_end):
         w = csv.writer(fh)
         w.writerow(["t"] + [ids[k] for k in keys])
         for i, tt in enumerate(data["time"]):
-            w.writerow([tt] + [data[k][i] for k in keys])
+            w.writerow(["%.7g" % x for x in [tt] + [data[k][i] for k in keys]])
     return ids, data
 
 
@@ -119,6 +121,15 @@ def drift(ids, data):
         raise RuntimeError("no machine power channels were recorded")
     # largest departure from the starting output at any time, not only at the end
     return max(abs(v - data[k][0]) for k in pel for v in data[k]) * 100.0
+
+
+def recovery(time, volt, t_clear, level=0.9):
+    """Seconds after clearing until the voltage is at or above `level` for the rest
+    of the run; None if it ends below. A brief spike through `level` does not count."""
+    if volt[-1] < level:
+        return None
+    below = [t for t, v in zip(time, volt) if t > t_clear + 1e-4 and v < level]
+    return max(below) - t_clear if below else 0.0
 
 
 def main():
@@ -144,10 +155,14 @@ def main():
         ids, data = simulate(name, "smib_scr%d" % scr, "smib.dyr",
                              [(1.0, "fault", 26), (1.0 + 9 / F0, "clear", None)], 20.0)
         vk = [k for k in ids if "V26" in str(ids[k]).upper()][0]
-        rec = next((t - 1.0 - 9 / F0 for t, v in zip(data["time"], data[vk])
-                    if t > 1.0 + 9 / F0 and v >= 0.9), None)
-        rows.append(dict(run=name, result="V back to 0.9 pu after %s s" % rec,
-                         passes=rec is not None and rec <= 5.0))
+        rec = recovery(data["time"], data[vk], 1.0 + 9 / F0)
+        pel = [k for k in ids if str(ids[k]).upper().startswith("POWR 888")]
+        p0, p1 = (100.0 * sum(data[k][i] for k in pel) for i in (0, -1))
+        res = "POI voltage %s; at 20 s V %.3f pu, plant %.1f MW (%.1f before)" % (
+            "stays below 0.9 pu" if rec is None else "back above 0.9 pu for good %.3f s after clearing" % rec,
+            data[vk][-1], p1, p0)
+        rows.append(dict(run=name, result=res, passes=rec is not None and rec <= 5.0))
+        log(name, res)
     for r in rows:
         r["init_ok"] = INIT_OK.get(r["run"], "")
     rs.write("dyn_summary.csv", rows)

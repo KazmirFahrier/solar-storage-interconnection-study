@@ -37,3 +37,5 @@ reviewer's file.
 
 - Week 3: PSS/E base case within 0.001 pu of the reference and 0.5 MW in losses, or the gap explained.
 - Week 9: 20 s flat run with every machine within 0.1 MW.
+
+Results of the 36.7.1 run, including the SCR 3 test that fails: `results/psse/gates.md`.
