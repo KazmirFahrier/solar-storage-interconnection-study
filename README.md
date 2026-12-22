@@ -11,8 +11,8 @@ twice: in PSS/E Xplore and in an independent reference model, so each result is 
 > study work by K. Fahrier. It is not engineering experience and nobody sealed it. TARA, ASPEN and PSCAD, which New
 > York studies also use, are not covered.
 
-**Status (2026-12-22):** the studies have run in PSS/E Xplore 36.7.1 and agree with the reference model. One plant
-model test fails and is open: the plant does not recover from a POI fault on the weak test system (SCR 3). See
+**Status (2026-12-22):** the studies have run in PSS/E Xplore 36.7.1 and agree with the reference model. The
+plant voltage controller gain was lowered (REPCA1 `Kp` 18 to 3) after a weak-grid test failed; all model tests now pass. See
 [results/psse/gates.md](results/psse/gates.md).
 
 ## Deliverables
@@ -50,8 +50,11 @@ model test fails and is open: the plant does not recover from a POI fault on the
 
 - **PSS/E against the reference:** all 181 N-1 rows match in convergence, within 0.1 point of loading and 0.0007 pu;
   all 20 fault runs give the same stable or unstable verdict; the 20 s flat runs hold every machine within 0.0023 MW.
-- **Open: SCR 3 test fails.** After a 9-cycle POI fault the POI voltage settles at 0.889 pu, below the 0.9 pu needed.
-  The same test passes at SCR 10. No parameter was changed to make it pass.
+- **Weak-grid test, found and fixed:** with the WECC example gain (`Kp` = 18) the plant did not recover from a POI fault at
+  SCR 3; its voltage control was unstable. With `Kp` = 3 the fault and small-disturbance tests pass at SCR 3 and 10. The
+  cost is slower voltage recovery. See [the investigation](results/psse/scr3_investigation/README.md).
+- **Still open:** a short overvoltage after an SCR 3 fault (POI 1.16 pu, inverter terminals 1.20 pu) was not checked
+  against inverter protection, and a site that weak needs an EMT study.
 
 ## How to run
 

@@ -114,7 +114,8 @@ def main() -> int:
     for k, v in reeca1(round(M.SOLAR.qmax / M.SOLAR.mbase, 4), 0.0)[1].items():
         dyn.append(("REECA1 (solar)", k, v, "WECC 2019 default; Qmax/Qmin from inverter Q"))
     for k, v in repca1(round(M.SOLAR.qmax / M.SOLAR.mbase, 4), 0.0)[1].items():
-        dyn.append(("REPCA1 (solar)", k, v, "WECC 2019 default"))
+        dyn.append(("REPCA1 (solar)", k, v, "Tuned for SCR 3: WECC example 18 is unstable there (results/psse/scr3_investigation)"
+                    if k == "Kp" else "WECC 2019 default"))
     sheet(wb, "Plant dynamics", ["Model", "Parameter", "Value", "Basis"], dyn, {1: 18, 4: 45},
           note="Parameter order checked against the PSS/E 36.7.1 Model Library. Storage uses REECC1 (REECCU1 is not in that library) with the same values where they apply; T = 200 MWh / 56 MVA = 12,857 s; SOCini 1.0, SOCmax 1.0, SOCmin 0.1 assumed (manual's example values).")
     sheet(wb, "Change log", ["Date (UTC)", "Change", "Why"], [
@@ -123,6 +124,7 @@ def main() -> int:
         ("2026-12-12", "Bus 39 machine excluded from machine outages", "It is the equivalent of the rest of the interconnection; tripping 1,000 MW does not solve"),
         ("2026-12-12", "Machine outages: governor pickup in proportion to Pmax", "Swing-only pickup of large units is not credible"),
         ("2026-12-22", "Storage model REECCU1 -> REECC1; REECA1 Vbias 1.0 -> 0; inverters flagged WMOD = 1", "PSS/E 36.7.1 manuals; needed for the PSS/E runs"),
+        ("2026-12-22", "REPCA1 Kp 18 -> 3 on both plant controllers", "Voltage control unstable at SCR 3 above about 7.5; margin of about 2.5"),
     ], {2: 60, 3: 80})
     wb.save(OUT)
     print(OUT)

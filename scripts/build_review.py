@@ -45,7 +45,7 @@ CHECKLIST = [
      "NYISO Modeling Guidelines; WECC guideline", "write_dyr.py, data book",
      "partly: generic WECC defaults; parameter order " + ("checked in PSS/E" if PSS_DYN else "to confirm in PSS/E")),
     ("Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs",
-     "NYISO Modeling Guidelines s.8", "Report s.8", ("NOT met: in PSS/E the flat run and SCR 10 pass, SCR 3 fails (POI settles at 0.889 pu); reactive limit runs "
+     "NYISO Modeling Guidelines s.8", "Report s.8", ("partly: flat run and faults at SCR 3 and 10 pass in PSS/E with REPCA1 Kp = 3; reactive limit runs "
       "not made in PSS/E" if PSS_DYN else "reference only; " + PEND)),
     ("Three-phase faults with normal clearing; stable, damped response", "NYSRC Table B-1; TPL-001 R4",
      "Report s.9", ("partly: PSS/E and the reference agree for all 20 runs; classical machines only" if PSS_DYN else
@@ -96,9 +96,14 @@ COMMENTS = [
 ]
 if PSS_DYN:
     COMMENTS.append(
-        (12, "TP-05", "The plant fails the 9-cycle POI fault test at SCR 3 in PSS/E: the POI voltage settles at "
-         "0.889 pu and must return to 0.9 pu.", "Accepted. Parameters were not changed to pass. The likely cause "
-         "(controls staying in the voltage-dip state) is not confirmed.", "open"))
+        (12, "TP-05", "With REPCA1 Kp = 18 the plant fails the 9-cycle POI fault test at SCR 3 in PSS/E: the POI "
+         "voltage settles at 0.889 pu.", "Cause found: the voltage control loop is unstable at SCR 3 above a gain of about "
+         "7.5. Kp set to 3 for a margin of about 2.5; all tests pass. Voltage recovery is slower (1.094 against 1.067 pu five "
+         "seconds after the bus 26 fault).", "closed"))
+    COMMENTS.append(
+        (13, "TP-05", "After an SCR 3 fault clears, the POI reaches 1.16 pu and the inverter terminals 1.20 pu. Would the "
+         "inverters stay connected?", "Not checked: no overvoltage trip is modelled. SCR 3 is also at the edge of the "
+         "REGCA1 model's valid range. Needs vendor protection data and an EMT study.", "open"))
 
 SOW = [
     ("Purpose", "Independent review and completion of the interconnection study of a 200 MW solar-plus-storage "

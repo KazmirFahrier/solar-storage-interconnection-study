@@ -116,7 +116,8 @@ def main() -> int:
                 ", still above the 5-cycle clearing time; it raises the rest.")
 
     dyn = {r["run"]: r for r in pss_dyn}
-    u3 = dyn.get("usability_scr3")
+    usability_ok = all(dyn.get(k, {}).get("passes") == "True" for k in (
+        "flat_plant", *(f"{t}_scr{n}{d}" for t in ("usability", "nudge") for n in (3, 10) for d in ("", "_design"))))
 
     def pss_fault(row):
         tag = "pre" if row["case"] == "pre-plant" else "plant"
@@ -159,11 +160,12 @@ def main() -> int:
         (f"PSS/E with the WECC generic plant models gives the same stable or unstable verdict in {n_same} of {len(faults)} fault runs."
          if pss_faults else "PSS/E runs with the WECC generic plant models will confirm or replace these numbers."),
     ]
-    if u3 and u3["passes"] != "True":
+    if usability_ok:
         bullets.append(
-            "<b>One model test fails.</b> In PSS/E the plant does not recover from a 9-cycle fault at the POI on the "
-            "weak test system (short-circuit ratio 3): the POI voltage settles at 0.889 pu, below the 0.9 pu needed. It "
-            "passes at a short-circuit ratio of 10. The parameters were not changed to make the test pass (section 8).")
+            "PSS/E model tests: with the WECC example gain (REPCA1 Kp = 18) the plant did not recover from a 9-cycle POI "
+            "fault at a short-circuit ratio (SCR) of 3. The cause was an unstable voltage control loop. With Kp = 3 the "
+            "flat run, fault and small-disturbance tests all pass at SCR 3 and 10. Voltage recovery is slower, and the "
+            "inverter models are at the edge of their valid range at SCR 3 (section 8).")
     for b in bullets:
         s.append(Paragraph("&bull; " + b, P))
     s.append(Paragraph("1. Project and scope", H1))
@@ -273,13 +275,30 @@ def main() -> int:
         "test system; the NYISO tests are really a check of the PSS/E REGCA1/REECA1/REPCA1 parameter set, "
         "which only the PSS/E runs can make. Storage uses REECC1, because REECCU1 is not in the PSS/E 36.7.1 model "
         "library; its state-of-charge values are assumptions. NYISO's reactive limit runs were not made in PSS/E.", P))
-    if u3 and u3["passes"] != "True":
+    if usability_ok:
+        def res(k):
+            r = dyn.get(k)
+            return f"{'pass' if r['passes'] == 'True' else 'FAIL'}: {r['result']}" if r else pending
+        s.append(tbl(["PSS/E test, Kp = 3", "SCR 3", "SCR 10"], [
+            ("9-cycle POI fault, test system (tap 1.00, no capacitor)", res("usability_scr3"), res("usability_scr10")),
+            ("9-cycle POI fault, selected design (tap 1.05, 20 MVAr)", res("usability_scr3_design"), res("usability_scr10_design")),
+            ("1 MVAr for 0.1 s, test system", res("nudge_scr3"), res("nudge_scr10")),
+            ("1 MVAr for 0.1 s, selected design", res("nudge_scr3_design"), res("nudge_scr10_design")),
+        ], [1.8 * inch, 2.5 * inch, 2.5 * inch]))
         s.append(Paragraph(
-            "<b>Open finding: SCR 3.</b> After the fault clears, the POI voltage spikes to about 1.1 pu and then settles "
-            "at 0.889 pu for the rest of the 20 s run, with the plant at 191.8 MW against 203.3 MW before the fault. "
-            "Both inverter terminals settle near 0.88 pu, below the 0.9 pu dip threshold in REECA1 and REECC1, so the "
-            "likely cause is that the controls stay in their voltage-dip state; this is not confirmed. The plant "
-            "models therefore do not yet pass the usability tests.", P))
+            "<b>Controller gain.</b> The first PSS/E run used REPCA1 Kp = 18, the WECC guideline's example value. At SCR 3 "
+            "the POI voltage then settled at 0.889 pu with 191.8 MW after the fault, and even 1 MVAr for 0.1 s moved the plant "
+            "off its operating point for good. The 20 s flat run did not show this, because nothing disturbs the plant "
+            "in it. The stability limit at SCR 3 is between 7.5 and 8. Kp = 3 was chosen for a gain margin of about 2.5. "
+            "The fault test was also made stricter: plant power must return to within 5% and the voltage must stop "
+            "swinging. Evidence: results/psse/scr3_investigation.", P))
+        s.append(Paragraph(
+            "<b>What the lower gain costs, and what a pass does not show.</b> Five seconds after the bus 26 fault cleared by "
+            "opening line 26-27, the POI is at 1.094 pu, against 1.067 pu with Kp = 18 and 1.053 pu before the fault. Just after "
+            "clearing at SCR 3 the POI reaches 1.16 pu with the selected design and stays above 1.1 pu for about 3 cycles, and "
+            "the inverter terminals reach 1.20 pu; no overvoltage trip is modelled, so ride-through was not checked. "
+            "REGCA1 has no phase-locked loop and SCR 3 is at the edge of its valid range, so a real plant at that "
+            "strength would need an EMT study.", P))
     s.append(Paragraph("9. Stability study (TP-06)", H1))
     s.append(fig("stability_f26.png", 6.3))
     s.append(fig("cct.png", 6.3))
@@ -314,8 +333,9 @@ def main() -> int:
          "with the generic plant models." if pss_faults else
          "No stability problem caused by the plant was found in the reference check; PSS/E runs with the generic "
          "plant models are needed before this conclusion is final."),
-    ] + (["The plant models are not ready to submit: the weak-system test (SCR 3) fails in PSS/E and must be resolved "
-          "first."] if u3 and u3["passes"] != "True" else []) + [
+    ] + (["The plant models pass the PSS/E flat run, fault and small-disturbance tests with REPCA1 Kp = 3. The "
+          "overvoltage after an SCR 3 fault still has to be checked against inverter protection, and an SCR 3 site needs an EMT study."]
+         if usability_ok else ["The plant models do not pass every PSS/E usability test; see results/psse/gates.md."] if pss_dyn else []) + [
     ]:
         s.append(Paragraph("&bull; " + c, P))
     s.append(Paragraph("12. Limits", H1))
