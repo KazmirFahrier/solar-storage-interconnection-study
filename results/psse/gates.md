@@ -4,8 +4,8 @@ _Portfolio study of a public test system and a fictional plant. Not a study of a
 
 PSS/E Xplore 36.7.1 (50-bus limit), Python 3.14.6 x64, Windows 10. Run 2026-12-21.
 
-This branch (`psse-kp3`) uses REPCA1 `Kp` = 3 on both plant controllers. The runs with the earlier value of 18 are on
-branch `psse-results`. All dynamics were rerun; power flow and N-1 do not depend on `Kp` and were not. In `run_log.txt`
+The study uses REPCA1 `Kp` = 3 on both plant controllers. The runs with the earlier value of 18 are in commit
+`460da4b`. All dynamics were rerun; power flow and N-1 do not depend on `Kp` and were not. In `run_log.txt`
 the last block is the `Kp` = 3 run.
 
 | Check | Limit | Result | Status |
@@ -57,4 +57,4 @@ this was not checked against protection settings.
 - REECA1 CON J+21 is Vbias: set to 0 (was 1.0; not used with the present flags).
 - Script fixes: PSS/E folder and Python version, transformer call, one channel call per machine, clearing channels
   between runs, islanding, governor pickup, plant branch names, error checks.
-- REPCA1 `Kp` 18 -> 3 on both plant controllers (this branch only).
+- REPCA1 `Kp` 18 -> 3 on both plant controllers.

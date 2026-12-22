@@ -1,6 +1,6 @@
 # SCR 3 recovery failure: sensitivity study
 
-**SENSITIVITY STUDY ONLY. The study's own settings and results are unchanged.** Every change below was made in memory
+**SENSITIVITY STUDY ONLY. The study still used `Kp` = 18 when this was run.** Every change below was made in memory
 or on a scratch copy. Portfolio study of a public test system and a fictional plant. Not a study of any real project.
 
 PSS/E Xplore 36.7.1, Python 3.14.6. Event: 9-cycle three-phase fault at the POI (bus 26), nothing tripped, 20 s.
@@ -13,7 +13,7 @@ control unstable at SCR 3. The stuck low-voltage state is real, but it is where 
 **It is a tuning error, not a hard grid limit.** With `Kp` at 7 or lower and nothing else changed, the same plant on
 the same grid returns to its starting point: 0.964 pu and 202.9 MW (203.3 MW before).
 
-**Recommended: REPCA1 `Kp` 18 -> 3 on both plant controllers.** Not applied; it is the study owner's decision.
+**Recommended: REPCA1 `Kp` 18 -> 3 on both plant controllers.** Adopted for the study on 2026-12-22.
 
 ## Evidence
 
