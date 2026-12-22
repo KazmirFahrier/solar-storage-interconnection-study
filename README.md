@@ -11,9 +11,9 @@ twice: in PSS/E Xplore and in an independent reference model, so each result is 
 > study work by K. Fahrier. It is not engineering experience and nobody sealed it. TARA, ASPEN and PSCAD, which New
 > York studies also use, are not covered.
 
-**Status (2026-12-12):** every deliverable is built from the reference model. The PSS/E runs
-(`scripts/psse/`) are written and wait for the PSS/E Xplore installation; once run, `make_all.sh` adds the PSS/E
-columns to the memo, comparison table and report automatically.
+**Status (2026-12-22):** the studies have run in PSS/E Xplore 36.7.1 and agree with the reference model. One plant
+model test fails and is open: the plant does not recover from a POI fault on the weak test system (SCR 3). See
+[results/psse/gates.md](results/psse/gates.md).
 
 ## Deliverables
 
@@ -31,10 +31,10 @@ columns to the memo, comparison table and report automatically.
 | TP-09 | Reviewer's file: NYSRC/TPL-001/NYISO checklist, comment log, consultant scope | [review/TP-09_reviewers_file.pdf](review/TP-09_reviewers_file.pdf) |
 | TP-10 | This repository and summary | README.md |
 
-## Key results (reference model; PSS/E to confirm)
+## Key results (reference model, checked in PSS/E)
 
 - **Base case validated.** Losses 43.63 MW, swing machine 677.9 MW, 6,254 MW of load. The study's own power flow
-  and pandapower agree exactly (gate: 0.001 pu and 0.5 MW).
+  and pandapower agree exactly, and PSS/E is within 0.00001 pu and 0.01 MW (gate: 0.001 pu and 0.5 MW).
 - **Before the plant:** 11 of 46 single-branch outages load a branch above rate A, 2 above the 120% emergency
   limit (6-11 with 13-14 out at 134%; 23-24 with 21-22 out at 162%). Transformer 6-31 islands the swing machine. Lowest
   voltage 0.937 pu at bus 15 with line 15-16 out.
@@ -47,6 +47,11 @@ columns to the memo, comparison table and report automatically.
 - **Stability (classical machines):** flat runs hold every machine within 0.04 MW over 20 s. With 5-cycle normal
   clearing, faults on line 26-29 are unstable before the plant and stable with it, with less than one cycle of margin for the bus 29 fault. The plant lowers one critical clearing time
   (bus 2 fault, line 2-25: 10.0 to 9.7 cycles) and raises the others.
+
+- **PSS/E against the reference:** all 181 N-1 rows match in convergence, within 0.1 point of loading and 0.0007 pu;
+  all 20 fault runs give the same stable or unstable verdict; the 20 s flat runs hold every machine within 0.0023 MW.
+- **Open: SCR 3 test fails.** After a 9-cycle POI fault the POI voltage settles at 0.889 pu, below the 0.9 pu needed.
+  The same test passes at SCR 10. No parameter was changed to make it pass.
 
 ## How to run
 

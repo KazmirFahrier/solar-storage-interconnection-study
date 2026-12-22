@@ -279,8 +279,11 @@ def main():
         sim = Sim(c)
         # a fault on the POI with nothing tripped (the Thevenin source stays)
         rows = sim.run(10.0, [(1.0, sim.brs, POI), (1.0 + 9 / F0, sim.brs, None)])
-        rec = next((r["t"] - 1.0 - 9 / F0 for r in rows
-                    if r["t"] > 1.0 + 9 / F0 and r[f"v_{POI}"] >= 0.9), None)
+        # recovery counts only if the voltage then stays at or above 0.9 pu (same rule as the PSS/E test)
+        after = [r for r in rows if r["t"] > 1.0 + 9 / F0]
+        low = [i for i, r in enumerate(after) if r[f"v_{POI}"] < 0.9]
+        first = low[-1] + 1 if low else 0
+        rec = after[first]["t"] - 1.0 - 9 / F0 if first < len(after) else None
         p_end = sum(r for k, r in rows[-1].items() if k.startswith("p_"))
         p0 = sum(r for k, r in rows[0].items() if k.startswith("p_"))
         usab.append(dict(scr=scr, fault_cyc=9, v_poi_back_to_0p9_s=round(rec, 3) if rec else "",

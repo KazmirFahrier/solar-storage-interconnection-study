@@ -12,6 +12,7 @@ Writes results/validation_buses.csv and results/validation_summary.csv.
 from __future__ import annotations
 
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -40,7 +41,10 @@ def psse_solution():
     if not f.exists():
         return None
     rows = list(csv.DictReader(open(f)))
-    return {int(r["bus"]): float(r["vm"]) for r in rows}, {int(r["bus"]): float(r["va"]) for r in rows}
+    log = (f.parent / "run_log.txt").read_text()
+    m = re.search(r"^pre N-0 converged=True losses=([\d.]+) MW", log, re.M)
+    return ({int(r["bus"]): float(r["vm"]) for r in rows}, {int(r["bus"]): float(r["va"]) for r in rows},
+            float(m.group(1)) if m else None)
 
 
 def main() -> int:
@@ -77,9 +81,12 @@ def main() -> int:
     ]
     if ps:
         dv = max(abs(r["vm_ref"] - float(r["vm_psse"])) for r in rows if r.get("vm_psse") != "")
-        summ.append(dict(comparison="reference vs PSS/E", max_dv_pu=round(dv, 6), max_dangle_deg="",
-                         loss_ref_mw=round(ref.losses_mw, 3), loss_other_mw="", swing_ref_mw="",
-                         swing_other_mw="", gate_pass=dv <= 0.001))
+        da = max(abs(r["va_ref"] - float(r["va_psse"])) for r in rows if r.get("va_psse") != "")
+        loss = ps[2]
+        summ.append(dict(comparison="reference vs PSS/E", max_dv_pu=round(dv, 6), max_dangle_deg=round(da, 4),
+                         loss_ref_mw=round(ref.losses_mw, 3), loss_other_mw="" if loss is None else loss,
+                         swing_ref_mw="", swing_other_mw="",
+                         gate_pass=dv <= 0.001 and loss is not None and abs(ref.losses_mw - loss) <= 0.5))
     with open(ROOT / "results" / "validation_summary.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(summ[0]))
         w.writeheader()

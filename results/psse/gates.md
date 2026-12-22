@@ -27,7 +27,8 @@ Likely cause, not confirmed: both inverter terminals settle at about 0.88 pu, be
 so the controls stay in their voltage-dip state. Parameters were not changed to make the test pass.
 
 The first draft of the script reported a pass, because it accepted the brief spike as recovery. The test now needs
-the voltage to stay at or above 0.9 pu. The reference test in scripts/dynamics.py still uses the first crossing.
+the voltage to stay at or above 0.9 pu. The reference test in
+scripts/dynamics.py now uses the same rule and still passes, because its plant model is simplified.
 
 ## Changes needed to run
 

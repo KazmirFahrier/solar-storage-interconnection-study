@@ -1,0 +1,182 @@
+case,contingency,max_pct_psse,max_pct_ref,d_pct,branch_psse,branch_ref,vmin_psse,vmin_ref,d_vmin
+pre-plant,N-0 (base),76.4,76.4,0.0,L 16-19,L 16-19,0.991,0.991,0.0
+pre-plant,L 1-2,94.1,94.1,0.0,L 2-3,L 2-3,0.9904,0.9904,0.0
+pre-plant,L 1-39,78.6,78.6,0.0,L 2-3,L 2-3,0.991,0.991,0.0
+pre-plant,L 2-3,79.0,79.0,0.0,L 26-27,L 26-27,0.9866,0.9866,0.0
+pre-plant,L 2-25,84.2,84.2,0.0,L 26-27,L 26-27,0.99,0.99,0.0
+pre-plant,L 3-4,77.5,77.5,0.0,T 10-32,T 10-32,0.9823,0.9823,0.0
+pre-plant,L 3-18,76.4,76.4,0.0,L 16-19,L 16-19,0.9908,0.9908,0.0
+pre-plant,L 4-5,83.3,83.3,0.0,L 4-14,L 4-14,0.9902,0.9902,0.0
+pre-plant,L 4-14,104.2,104.2,0.0,L 6-11,L 6-11,0.991,0.991,0.0
+pre-plant,L 5-6,91.9,91.9,0.0,L 6-7,L 6-7,0.9897,0.9897,0.0
+pre-plant,L 5-8,86.7,86.7,0.0,L 6-7,L 6-7,0.9841,0.9841,0.0
+pre-plant,L 6-7,86.3,86.3,0.0,L 5-8,L 5-8,0.974,0.974,0.0
+pre-plant,L 6-11,106.7,106.7,0.0,L 13-14,L 13-14,0.9901,0.9901,0.0
+pre-plant,L 7-8,76.4,76.4,0.0,L 16-19,L 16-19,0.9909,0.9909,0.0
+pre-plant,L 8-9,77.5,77.5,0.0,T 10-32,T 10-32,0.9733,0.9733,0.0
+pre-plant,L 9-39,76.4,76.4,0.0,L 16-19,L 16-19,0.9908,0.9908,0.0
+pre-plant,L 10-11,109.5,109.5,0.0,L 10-13,L 10-13,0.9899,0.9899,0.0
+pre-plant,L 10-13,112.8,112.8,0.0,L 6-11,L 6-11,0.9899,0.9899,0.0
+pre-plant,L 13-14,133.5,133.5,0.0,L 6-11,L 6-11,0.99,0.99,0.0
+pre-plant,L 14-15,76.4,76.4,0.0,L 16-19,L 16-19,0.9908,0.9908,0.0
+pre-plant,L 15-16,82.6,82.6,0.0,L 16-17,L 16-17,0.9369,0.9369,0.0
+pre-plant,L 16-17,85.6,85.6,0.0,L 15-16,L 15-16,0.9887,0.9887,0.0
+pre-plant,L 16-19,81.7,81.7,0.0,L 13-14,L 13-14,0.9831,0.9831,0.0
+pre-plant,L 16-21,114.5,114.5,0.0,L 23-24,L 23-24,0.9874,0.9874,0.0
+pre-plant,L 16-24,77.0,77.0,0.0,L 16-19,L 16-19,0.9873,0.9873,0.0
+pre-plant,L 17-18,86.1,86.1,0.0,L 2-3,L 2-3,0.9913,0.9913,0.0
+pre-plant,L 17-27,76.6,76.6,0.0,L 16-19,L 16-19,0.9896,0.9896,0.0
+pre-plant,L 21-22,161.9,161.9,0.0,L 23-24,L 23-24,0.9768,0.9768,0.0
+pre-plant,L 22-23,76.4,76.4,0.0,L 16-19,L 16-19,0.9907,0.9907,0.0
+pre-plant,L 23-24,113.5,113.5,0.0,L 16-21,L 16-21,0.9869,0.9868,0.0001
+pre-plant,L 25-26,77.1,77.1,0.0,L 2-3,L 2-3,0.9901,0.9901,0.0
+pre-plant,L 26-27,110.0,110.0,0.0,L 2-3,L 2-3,0.9863,0.9863,0.0
+pre-plant,L 26-28,76.5,76.5,0.0,L 16-19,L 16-19,0.99,0.99,0.0
+pre-plant,L 26-29,90.2,90.2,0.0,L 28-29,L 28-29,0.9896,0.9896,0.0
+pre-plant,L 28-29,90.2,90.2,0.0,L 26-29,L 26-29,0.9892,0.9892,0.0
+pre-plant,T 2-30,77.1,77.1,0.0,T 10-32,T 10-32,0.9882,0.9882,0.0
+pre-plant,T 6-31,,,,,,,,
+pre-plant,T 10-32,79.4,79.4,0.0,T 6-31,T 6-31,0.9564,0.9564,0.0
+pre-plant,T 12-11,76.4,76.4,0.0,L 16-19,L 16-19,0.9794,0.9794,0.0
+pre-plant,T 12-13,76.3,76.3,0.0,L 16-19,L 16-19,0.978,0.978,0.0
+pre-plant,T 19-20,105.4,105.4,0.0,L 16-19,L 16-19,0.9989,0.9989,0.0
+pre-plant,T 19-33,93.1,93.1,0.0,L 13-14,L 13-14,0.9579,0.9579,0.0
+pre-plant,T 20-34,85.3,85.3,0.0,L 13-14,L 13-14,0.94,0.94,0.0
+pre-plant,T 22-35,94.3,94.3,0.0,L 13-14,L 13-14,0.9742,0.9742,0.0
+pre-plant,T 23-36,88.5,88.5,0.0,L 13-14,L 13-14,0.9816,0.9816,0.0
+pre-plant,T 25-37,79.6,79.6,0.0,L 13-14,L 13-14,0.9816,0.9816,0.0
+pre-plant,T 29-38,104.7,104.7,0.0,L 4-5,L 4-5,0.9573,0.9572,0.0001
+pre-plant,G 30,84.3,84.3,0.0,L 16-19,L 16-19,0.987,0.987,0.0
+pre-plant,G 32,98.5,98.5,0.0,L 2-3,L 2-3,0.9725,0.9725,0.0
+pre-plant,G 33,96.0,96.0,0.0,L 2-3,L 2-3,0.9605,0.9605,0.0
+pre-plant,G 34,89.6,89.6,0.0,L 2-3,L 2-3,0.9409,0.9409,0.0
+pre-plant,G 35,96.9,96.9,0.0,L 2-3,L 2-3,0.9829,0.9829,0.0
+pre-plant,G 36,92.1,92.1,0.0,L 16-19,L 16-19,0.9882,0.9882,0.0
+pre-plant,G 37,91.6,91.6,0.0,L 16-19,L 16-19,0.9871,0.9872,-0.0001
+pre-plant,G 38,101.2,101.2,0.0,L 16-19,L 16-19,0.9821,0.9821,0.0
+"plant, proportional",N-0 (base),91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",L 1-2,101.9,101.9,0.0,L 2-3,L 2-3,0.9911,0.9911,0.0
+"plant, proportional",L 1-39,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9913,0.0
+"plant, proportional",L 2-3,97.4,97.4,0.0,L 26-27,L 26-27,0.9883,0.9883,0.0
+"plant, proportional",L 2-25,109.9,109.9,0.0,L 26-27,L 26-27,0.9911,0.9915,-0.0004
+"plant, proportional",L 3-4,92.2,92.2,0.0,PSU T1,PSU T1,0.982,0.982,0.0
+"plant, proportional",L 3-18,91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9914,-0.0001
+"plant, proportional",L 4-5,91.7,91.7,0.0,PV GSU EQ,PV GSU EQ,0.9911,0.9911,0.0
+"plant, proportional",L 4-14,101.1,101.1,0.0,L 6-11,L 6-11,0.9915,0.9915,0.0
+"plant, proportional",L 5-6,91.8,91.8,0.0,PV GSU EQ,PV GSU EQ,0.9902,0.9902,0.0
+"plant, proportional",L 5-8,91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9841,0.9841,0.0
+"plant, proportional",L 6-7,91.6,91.6,0.0,PV GSU EQ,PV GSU EQ,0.9741,0.9741,0.0
+"plant, proportional",L 6-11,103.2,103.2,0.0,L 4-14,L 4-14,0.9907,0.9907,0.0
+"plant, proportional",L 7-8,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9913,0.0
+"plant, proportional",L 8-9,91.9,91.9,0.0,PV GSU EQ,PV GSU EQ,0.9739,0.974,-0.0001
+"plant, proportional",L 9-39,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9913,0.0
+"plant, proportional",L 10-11,105.7,105.7,0.0,L 10-13,L 10-13,0.9901,0.9901,0.0
+"plant, proportional",L 10-13,109.1,109.1,0.0,L 6-11,L 6-11,0.9909,0.9911,-0.0002
+"plant, proportional",L 13-14,128.7,128.7,0.0,L 6-11,L 6-11,0.991,0.991,0.0
+"plant, proportional",L 14-15,91.6,91.6,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9913,0.0
+"plant, proportional",L 15-16,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9367,0.9367,0.0
+"plant, proportional",L 16-17,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9906,0.9906,0.0
+"plant, proportional",L 16-19,94.7,94.7,0.0,PV GSU EQ,PV GSU EQ,0.9856,0.9856,0.0
+"plant, proportional",L 16-21,107.3,107.3,0.0,L 23-24,L 23-24,0.9892,0.9892,0.0
+"plant, proportional",L 16-24,92.3,92.3,0.0,PV GSU EQ,PV GSU EQ,0.9888,0.9887,0.0001
+"plant, proportional",L 17-18,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9916,0.9916,0.0
+"plant, proportional",L 17-27,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9907,0.9906,0.0001
+"plant, proportional",L 21-22,154.3,154.3,0.0,L 23-24,L 23-24,0.98,0.98,0.0
+"plant, proportional",L 22-23,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9912,0.9912,0.0
+"plant, proportional",L 23-24,106.5,106.5,0.0,L 16-21,L 16-21,0.9885,0.9885,0.0
+"plant, proportional",L 25-26,95.6,95.6,0.0,PV GSU EQ,PV GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",L 26-27,134.4,134.4,0.0,L 2-25,L 2-25,0.9863,0.9863,0.0
+"plant, proportional",L 26-28,97.3,97.3,0.0,PV GSU EQ,PV GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",L 26-29,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9914,0.9921,-0.0007
+"plant, proportional",GEN TIE 26-888001,73.6,73.6,0.0,T 10-32,T 10-32,0.9914,0.9914,0.0
+"plant, proportional",L 28-29,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9912,0.9918,-0.0006
+"plant, proportional",PV COLLECTOR EQ,92.3,92.3,0.0,ES GSU EQ,ES GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",ES COLLECTOR EQ,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",T 2-30,95.6,95.6,0.0,PV GSU EQ,PV GSU EQ,0.9895,0.9895,0.0
+"plant, proportional",T 6-31,,,,,,,,
+"plant, proportional",T 10-32,94.3,94.3,0.0,PV GSU EQ,PV GSU EQ,0.9587,0.9587,0.0
+"plant, proportional",T 12-11,91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9799,0.9799,0.0
+"plant, proportional",T 12-13,91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9784,0.9784,0.0
+"plant, proportional",T 19-20,101.7,101.7,0.0,L 16-19,L 16-19,0.9991,0.9991,0.0
+"plant, proportional",T 19-33,96.5,96.5,0.0,PV GSU EQ,PV GSU EQ,0.9617,0.9616,0.0001
+"plant, proportional",T 20-34,94.3,94.3,0.0,PV GSU EQ,PV GSU EQ,0.9433,0.9433,0.0
+"plant, proportional",T 22-35,96.4,96.4,0.0,PV GSU EQ,PV GSU EQ,0.9767,0.9767,0.0
+"plant, proportional",T 23-36,92.8,92.8,0.0,PV GSU EQ,PV GSU EQ,0.9831,0.9831,0.0
+"plant, proportional",T 25-37,93.8,93.8,0.0,PV GSU EQ,PV GSU EQ,0.984,0.984,0.0
+"plant, proportional",T 29-38,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9678,0.9678,0.0
+"plant, proportional",PSU T1,73.6,73.6,0.0,T 10-32,T 10-32,0.9914,0.9914,0.0
+"plant, proportional",PV GSU EQ,93.8,93.8,0.0,ES GSU EQ,ES GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",ES GSU EQ,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9914,0.9914,0.0
+"plant, proportional",G 30,96.7,96.7,0.0,PV GSU EQ,PV GSU EQ,0.9892,0.9892,0.0
+"plant, proportional",G 32,100.6,100.6,0.0,L 2-3,L 2-3,0.974,0.974,0.0
+"plant, proportional",G 33,98.2,98.2,0.0,L 2-3,L 2-3,0.9642,0.9642,0.0
+"plant, proportional",G 34,95.0,95.0,0.0,PV GSU EQ,PV GSU EQ,0.9443,0.9443,0.0
+"plant, proportional",G 35,99.2,99.2,0.0,L 2-3,L 2-3,0.9851,0.9852,-0.0001
+"plant, proportional",G 36,94.2,94.2,0.0,L 2-3,L 2-3,0.9897,0.9897,0.0
+"plant, proportional",G 37,94.2,94.2,0.0,PV GSU EQ,PV GSU EQ,0.9897,0.9897,0.0
+"plant, proportional",G 38,98.1,98.1,0.0,PV GSU EQ,PV GSU EQ,0.987,0.987,0.0
+"plant, proportional",G 888004,92.5,92.6,-0.1,ES GSU EQ,ES GSU EQ,0.9912,0.9912,0.0
+"plant, proportional",G 888006,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9913,0.9913,0.0
+"plant, bus 39",N-0 (base),91.7,91.7,0.0,PV GSU EQ,PV GSU EQ,0.9906,0.9906,0.0
+"plant, bus 39",L 1-2,109.9,109.9,0.0,L 2-3,L 2-3,0.9819,0.9819,0.0
+"plant, bus 39",L 1-39,94.2,94.2,0.0,L 2-3,L 2-3,0.9883,0.9883,0.0
+"plant, bus 39",L 2-3,95.8,95.8,0.0,PV GSU EQ,PV GSU EQ,0.9869,0.9869,0.0
+"plant, bus 39",L 2-25,117.8,117.8,0.0,L 26-27,L 26-27,0.9889,0.9889,0.0
+"plant, bus 39",L 3-4,91.4,91.4,0.0,PV GSU EQ,PV GSU EQ,0.9796,0.9796,0.0
+"plant, bus 39",L 3-18,91.7,91.6,0.1,PV GSU EQ,PV GSU EQ,0.9905,0.9905,0.0
+"plant, bus 39",L 4-5,92.1,92.1,0.0,PV GSU EQ,PV GSU EQ,0.99,0.99,0.0
+"plant, bus 39",L 4-14,112.3,112.3,0.0,L 6-11,L 6-11,0.9897,0.9897,0.0
+"plant, bus 39",L 5-6,96.4,96.4,0.0,L 6-7,L 6-7,0.9871,0.9871,0.0
+"plant, bus 39",L 5-8,96.2,96.2,0.0,L 6-7,L 6-7,0.9804,0.9804,0.0
+"plant, bus 39",L 6-7,95.9,95.9,0.0,L 5-8,L 5-8,0.9701,0.9701,0.0
+"plant, bus 39",L 6-11,114.1,114.1,0.0,L 4-14,L 4-14,0.9875,0.9874,0.0001
+"plant, bus 39",L 7-8,91.8,91.8,0.0,PV GSU EQ,PV GSU EQ,0.9904,0.9904,0.0
+"plant, bus 39",L 8-9,92.7,92.7,0.0,PV GSU EQ,PV GSU EQ,0.9721,0.9721,0.0
+"plant, bus 39",L 9-39,91.9,91.9,0.0,PV GSU EQ,PV GSU EQ,0.9903,0.9903,0.0
+"plant, bus 39",L 10-11,109.6,109.6,0.0,L 10-13,L 10-13,0.9869,0.9869,0.0
+"plant, bus 39",L 10-13,115.3,115.3,0.0,L 6-11,L 6-11,0.9896,0.9895,0.0001
+"plant, bus 39",L 13-14,133.5,133.5,0.0,L 6-11,L 6-11,0.9897,0.9897,0.0
+"plant, bus 39",L 14-15,91.9,91.9,0.0,PV GSU EQ,PV GSU EQ,0.9905,0.9905,0.0
+"plant, bus 39",L 15-16,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9329,0.9329,0.0
+"plant, bus 39",L 16-17,91.8,91.8,0.0,PV GSU EQ,PV GSU EQ,0.9886,0.9886,0.0
+"plant, bus 39",L 16-19,95.9,95.9,0.0,PV GSU EQ,PV GSU EQ,0.9816,0.9816,0.0
+"plant, bus 39",L 16-21,114.5,114.5,0.0,L 23-24,L 23-24,0.9872,0.9872,0.0
+"plant, bus 39",L 16-24,93.1,93.1,0.0,PV GSU EQ,PV GSU EQ,0.9871,0.9871,0.0
+"plant, bus 39",L 17-18,96.4,96.4,0.0,L 2-25,L 2-25,0.9909,0.991,-0.0001
+"plant, bus 39",L 17-27,91.3,91.3,0.0,PV GSU EQ,PV GSU EQ,0.9889,0.9889,0.0
+"plant, bus 39",L 21-22,161.8,161.8,0.0,L 23-24,L 23-24,0.9774,0.9774,0.0
+"plant, bus 39",L 22-23,91.8,91.8,0.0,PV GSU EQ,PV GSU EQ,0.9902,0.9902,0.0
+"plant, bus 39",L 23-24,113.5,113.5,0.0,L 16-21,L 16-21,0.9867,0.9867,0.0
+"plant, bus 39",L 25-26,97.7,97.7,0.0,PV GSU EQ,PV GSU EQ,0.9905,0.9905,0.0
+"plant, bus 39",L 26-27,144.0,144.0,0.0,L 2-25,L 2-25,0.9847,0.9847,0.0
+"plant, bus 39",L 26-28,99.5,99.5,0.0,PV GSU EQ,PV GSU EQ,0.9906,0.9906,0.0
+"plant, bus 39",L 26-29,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9902,0.9903,-0.0001
+"plant, bus 39",GEN TIE 26-888001,76.4,76.4,0.0,L 16-19,L 16-19,0.9905,0.9905,0.0
+"plant, bus 39",L 28-29,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9899,0.9899,0.0
+"plant, bus 39",PV COLLECTOR EQ,90.7,90.7,0.0,ES GSU EQ,ES GSU EQ,0.9906,0.9906,0.0
+"plant, bus 39",ES COLLECTOR EQ,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9907,0.9907,0.0
+"plant, bus 39",T 2-30,97.9,97.9,0.0,PV GSU EQ,PV GSU EQ,0.986,0.986,0.0
+"plant, bus 39",T 6-31,,,,,,,,
+"plant, bus 39",T 10-32,95.9,95.9,0.0,PV GSU EQ,PV GSU EQ,0.9547,0.9547,0.0
+"plant, bus 39",T 12-11,91.8,91.8,0.0,PV GSU EQ,PV GSU EQ,0.9779,0.9779,0.0
+"plant, bus 39",T 12-13,91.7,91.7,0.0,PV GSU EQ,PV GSU EQ,0.9763,0.9763,0.0
+"plant, bus 39",T 19-20,105.4,105.4,0.0,L 16-19,L 16-19,0.9963,0.9963,0.0
+"plant, bus 39",T 19-33,97.6,97.6,0.0,PV GSU EQ,PV GSU EQ,0.9601,0.9601,0.0
+"plant, bus 39",T 20-34,95.2,95.2,0.0,PV GSU EQ,PV GSU EQ,0.9413,0.9413,0.0
+"plant, bus 39",T 22-35,97.4,97.4,0.0,PV GSU EQ,PV GSU EQ,0.9731,0.9731,0.0
+"plant, bus 39",T 23-36,93.4,93.4,0.0,PV GSU EQ,PV GSU EQ,0.9798,0.9798,0.0
+"plant, bus 39",T 25-37,95.4,95.4,0.0,PV GSU EQ,PV GSU EQ,0.98,0.98,0.0
+"plant, bus 39",T 29-38,100.0,100.0,0.0,PV GSU EQ,ES GSU EQ,0.9605,0.9605,0.0
+"plant, bus 39",PSU T1,76.4,76.4,0.0,L 16-19,L 16-19,0.9905,0.9905,0.0
+"plant, bus 39",PV GSU EQ,90.9,90.9,0.0,ES GSU EQ,ES GSU EQ,0.9906,0.9906,0.0
+"plant, bus 39",ES GSU EQ,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9907,0.9907,0.0
+"plant, bus 39",G 30,99.5,99.5,0.0,PV GSU EQ,PV GSU EQ,0.9873,0.9873,0.0
+"plant, bus 39",G 32,99.5,99.5,0.0,PV GSU EQ,PV GSU EQ,0.9707,0.9707,0.0
+"plant, bus 39",G 33,98.7,98.7,0.0,PV GSU EQ,PV GSU EQ,0.9621,0.9621,0.0
+"plant, bus 39",G 34,96.4,96.4,0.0,PV GSU EQ,PV GSU EQ,0.9418,0.9418,0.0
+"plant, bus 39",G 35,98.7,98.7,0.0,PV GSU EQ,PV GSU EQ,0.9835,0.9835,0.0
+"plant, bus 39",G 36,94.1,94.2,-0.1,PV GSU EQ,PV GSU EQ,0.9882,0.9882,0.0
+"plant, bus 39",G 37,96.4,96.4,0.0,PV GSU EQ,PV GSU EQ,0.9877,0.9877,0.0
+"plant, bus 39",G 38,100.9,100.9,0.0,L 16-19,L 16-19,0.9848,0.9848,0.0
+"plant, bus 39",G 888004,90.7,90.7,0.0,ES GSU EQ,ES GSU EQ,0.99,0.99,0.0
+"plant, bus 39",G 888006,91.5,91.5,0.0,PV GSU EQ,PV GSU EQ,0.9904,0.9904,0.0

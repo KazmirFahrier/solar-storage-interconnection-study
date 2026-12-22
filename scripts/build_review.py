@@ -29,7 +29,7 @@ CHECKLIST = [
      "Report s.5, s.7", "met (bus 36 terminal set-point 1.0636 pu noted as source data)"),
     ("Single-element outages (lines, transformers, machines) tested, flows within emergency ratings",
      "NYSRC Table B-1; TPL-001 P1", "Report s.5, s.7; results/reference/n1_*.csv",
-     "met for reference; " + ("PSS/E run" if PSS_DONE else PEND)),
+     "met in reference; " + ("PSS/E agrees" if PSS_DONE else PEND)),
     ("Emergency (LTE) ratings used after a contingency", "NYSRC B.1",
      "Data book Criteria", "partly: LTE assumed 120% of rate A (source has none)"),
     ("Plant-caused violations separated from existing ones, with mitigation", "PSC 24-T-0120 scope",
@@ -41,13 +41,15 @@ CHECKLIST = [
      "NYISO Modeling Guidelines s.5", "Report s.6, reactive_check.csv", "met with 20 MVAr capacitor and tap 1.05"),
     ("Plant steady-state model: equivalent collector, GSU, generator; NYISO bus naming",
      "NYISO Modeling Guidelines", "Data book Plant sheet; RAW files", "met"),
-    ("Dynamic models REGCA1/REECA1(REECCU1)/REPCA1 with documented parameters",
+    ("Dynamic models REGCA1/REECA1(REECC1)/REPCA1 with documented parameters",
      "NYISO Modeling Guidelines; WECC guideline", "write_dyr.py, data book",
      "partly: generic WECC defaults; parameter order " + ("checked in PSS/E" if PSS_DYN else "to confirm in PSS/E")),
     ("Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs",
-     "NYISO Modeling Guidelines s.8", "Report s.8", "reference only; " + ("PSS/E run" if PSS_DYN else PEND)),
+     "NYISO Modeling Guidelines s.8", "Report s.8", ("NOT met: in PSS/E the flat run and SCR 10 pass, SCR 3 fails (POI settles at 0.889 pu); reactive limit runs "
+      "not made in PSS/E" if PSS_DYN else "reference only; " + PEND)),
     ("Three-phase faults with normal clearing; stable, damped response", "NYSRC Table B-1; TPL-001 R4",
-     "Report s.9", "reference only (classical machines); " + ("PSS/E run" if PSS_DYN else PEND)),
+     "Report s.9", ("partly: PSS/E and the reference agree for all 20 runs; classical machines only" if PSS_DYN else
+      "reference only (classical machines); " + PEND)),
     ("Inverter-based resource performance (ride-through, IEEE 2800-2022)", "NYSRC B.5",
      "-", "not covered (generic models; IEEE 2800 conformance needs vendor models)"),
     ("Short-circuit / breaker duty", "PSC 24-T-0120 scope; NYISO (ASPEN)", "-", "not covered (out of scope)"),
@@ -92,6 +94,11 @@ COMMENTS = [
      "Out of scope by design (ASPEN, TARA, PSCAD). Listed in the report limits and in the consultant scope "
      "below.", "closed"),
 ]
+if PSS_DYN:
+    COMMENTS.append(
+        (12, "TP-05", "The plant fails the 9-cycle POI fault test at SCR 3 in PSS/E: the POI voltage settles at "
+         "0.889 pu and must return to 0.9 pu.", "Accepted. Parameters were not changed to pass. The likely cause "
+         "(controls staying in the voltage-dip state) is not confirmed.", "open"))
 
 SOW = [
     ("Purpose", "Independent review and completion of the interconnection study of a 200 MW solar-plus-storage "

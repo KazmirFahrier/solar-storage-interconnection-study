@@ -122,6 +122,7 @@ def main() -> int:
         ("2026-12-12", "PSU tap 1.025 -> 1.05", "Inverter terminals above 1.10 pu after several outages with the POI near 1.05 pu (TP-03/TP-04)"),
         ("2026-12-12", "Bus 39 machine excluded from machine outages", "It is the equivalent of the rest of the interconnection; tripping 1,000 MW does not solve"),
         ("2026-12-12", "Machine outages: governor pickup in proportion to Pmax", "Swing-only pickup of large units is not credible"),
+        ("2026-12-22", "Storage model REECCU1 -> REECC1; REECA1 Vbias 1.0 -> 0; inverters flagged WMOD = 1", "PSS/E 36.7.1 manuals; needed for the PSS/E runs"),
     ], {2: 60, 3: 80})
     wb.save(OUT)
     print(OUT)

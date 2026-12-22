@@ -54,7 +54,7 @@ def memo(cmp_rows):
          "independent tools before any contingency is run (plan gate, end of week 3: bus voltages within "
          "0.001 pu, losses within 0.5 MW, or an explained gap).", "",
          "**Cases compared.** This study's Newton-Raphson power flow (scripts/powerflow.py) on MATPOWER "
-         "case39; pandapower's own copy of case39; the solution stored in the MATPOWER file; PSS/E once run.", "",
+         "case39; pandapower's own copy of case39; the solution stored in the MATPOWER file; PSS/E Xplore.", "",
          "| Comparison | max dV (pu) | max d-angle (deg) | losses, ref (MW) | losses, other (MW) | gate |",
          "|---|---|---|---|---|---|"]
     for v in val:

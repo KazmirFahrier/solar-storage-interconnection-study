@@ -9,16 +9,16 @@ Written as the reviewing engineer at a public body would write it about a filed 
 | Requirement | Source | Where answered | Status |
 |---|---|---|---|
 | Pre-contingency (N-0) flows within normal ratings and voltages within limits | NYSRC B.1; TPL-001 P0 | Report s.5, s.7 | met (bus 36 terminal set-point 1.0636 pu noted as source data) |
-| Single-element outages (lines, transformers, machines) tested, flows within emergency ratings | NYSRC Table B-1; TPL-001 P1 | Report s.5, s.7; results/reference/n1_*.csv | met for reference; pending PSS/E |
+| Single-element outages (lines, transformers, machines) tested, flows within emergency ratings | NYSRC Table B-1; TPL-001 P1 | Report s.5, s.7; results/reference/n1_*.csv | met in reference; PSS/E agrees |
 | Emergency (LTE) ratings used after a contingency | NYSRC B.1 | Data book Criteria | partly: LTE assumed 120% of rate A (source has none) |
 | Plant-caused violations separated from existing ones, with mitigation | PSC 24-T-0120 scope | Report s.7, n1_plant_effect.csv, runback.csv | met |
 | Dispatch sensitivity | Plan; PSC 24-T-0120 scope | Report s.7 (two dispatches) | met |
 | P2-P7 events (bus faults, stuck breaker, overlapping outages, common structure) | TPL-001 Table 1 | - | not covered (no breaker/bus-section data in the test system; N-1-1 is a stretch item) |
 | Reactive capability 0.95 pf lagging and leading at the main transformer high side | NYISO Modeling Guidelines s.5 | Report s.6, reactive_check.csv | met with 20 MVAr capacitor and tap 1.05 |
 | Plant steady-state model: equivalent collector, GSU, generator; NYISO bus naming | NYISO Modeling Guidelines | Data book Plant sheet; RAW files | met |
-| Dynamic models REGCA1/REECA1(REECCU1)/REPCA1 with documented parameters | NYISO Modeling Guidelines; WECC guideline | write_dyr.py, data book | partly: generic WECC defaults; parameter order to confirm in PSS/E |
-| Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs | NYISO Modeling Guidelines s.8 | Report s.8 | reference only; pending PSS/E |
-| Three-phase faults with normal clearing; stable, damped response | NYSRC Table B-1; TPL-001 R4 | Report s.9 | reference only (classical machines); pending PSS/E |
+| Dynamic models REGCA1/REECA1(REECC1)/REPCA1 with documented parameters | NYISO Modeling Guidelines; WECC guideline | write_dyr.py, data book | partly: generic WECC defaults; parameter order checked in PSS/E |
+| Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs | NYISO Modeling Guidelines s.8 | Report s.8 | NOT met: in PSS/E the flat run and SCR 10 pass, SCR 3 fails (POI settles at 0.889 pu); reactive limit runs not made in PSS/E |
+| Three-phase faults with normal clearing; stable, damped response | NYSRC Table B-1; TPL-001 R4 | Report s.9 | partly: PSS/E and the reference agree for all 20 runs; classical machines only |
 | Inverter-based resource performance (ride-through, IEEE 2800-2022) | NYSRC B.5 | - | not covered (generic models; IEEE 2800 conformance needs vendor models) |
 | Short-circuit / breaker duty | PSC 24-T-0120 scope; NYISO (ASPEN) | - | not covered (out of scope) |
 | Report contents: description, modeling, assumptions, criteria, method, results, mitigation, conclusions | PSC 24-T-0120 scope | TP-08 report | met (cost estimates excluded) |
@@ -34,10 +34,11 @@ Written as the reviewing engineer at a public body would write it about a filed 
 | 5 | TP-04 mitigation | A run-back on the loss of line 26-27 needs a special protection scheme or an operating limit; the report should say who would own it and how fast it must act. | Partly answered: report names both options and the re-rating alternative for line 2-25. Arming, timing and ownership are outside a planning study. | open |
 | 6 | TP-04 voltage | Small high voltages at bus 25 (up to 1.070 pu) are new with the plant. | Tested a lower POI schedule (1.04 pu); it did not clear them and pushed the inverters below 0.90 pu. Recommendation: coordinated schedule for machine 37. Not modelled further. | open |
 | 7 | TP-03 | Reactive capability was checked with the POI held at 1.0 pu. NYISO may ask for the range of POI voltages in its guideline. | Accepted as a gap; a sweep of POI voltage 0.95-1.05 pu is a small addition to contingency.py. | open |
-| 8 | TP-05 / TP-06 | The reference dynamics use classical machines and a simplified current-source plant. They set expectations only. | Agreed. PSS/E with GENCLS and the WECC generic models is the result of record; pending the PSS/E installation. | open |
+| 8 | TP-05 / TP-06 | The reference dynamics use classical machines and a simplified current-source plant. They set expectations only. | Agreed. PSS/E with GENCLS and the WECC generic models is the result of record; now run. | closed |
 | 9 | TP-06 | Faults at bus 26 or 29 cleared by opening line 26-29 are unstable at 5 cycles before the plant (reference model). | Pre-existing in the test system; the plant improves it. A real study would check with detailed machine and exciter models (stretch item). | open |
 | 10 | Plant data | Collector and GSU equivalents are assumed, not built from a collector layout. | Accepted for a fictional plant; WECC's equivalencing method is cited. | closed |
 | 11 | Scope | No short-circuit, N-1-1, transfer or EMT analysis. | Out of scope by design (ASPEN, TARA, PSCAD). Listed in the report limits and in the consultant scope below. | closed |
+| 12 | TP-05 | The plant fails the 9-cycle POI fault test at SCR 3 in PSS/E: the POI voltage settles at 0.889 pu and must return to 0.9 pu. | Accepted. Parameters were not changed to pass. The likely cause (controls staying in the voltage-dip state) is not confirmed. | open |
 
 ## 3. Scope of work for a consultant
 
