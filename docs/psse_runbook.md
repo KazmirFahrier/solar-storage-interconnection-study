@@ -12,7 +12,9 @@ private VM handbook, page `docs/psse.md`.
    15-transformer, 12-machine plant case fits.
 4. Open the Model Library manual and check:
    - the ICON/CON order of REGCA1, REECA1 and REPCA1 against `scripts/write_dyr.py`;
-   - that REECCU1 exists; if not, storage uses REECA1 and the report says so;
+   - that REECCU1 exists. **Checked in 36.7.1: it does not.** The library's battery electrical control model is
+     REECC1, so storage uses REECC1 (5 ICONs, 45 CONs). Shared parameters keep the REECA1 values; T = 200 MWh /
+     56 MVA = 12,857 s; SOCini 1.0, SOCmax 1.0 and SOCmin 0.1 are assumptions (the manual's example values);
    - how GENCLS reads X'd (machine source reactance ZX in the RAW file is assumed).
 5. Load and run the sample case savnw with its dynamic data, to confirm dynamics work in this copy (a 2017 forum
    thread reports a dyr file failing to load in Xplore 34).

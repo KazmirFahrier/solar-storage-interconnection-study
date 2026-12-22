@@ -1,6 +1,6 @@
 """Dynamics in PSS/E (TP-05 model usability tests, TP-06 stability study).
 
-Runs inside the VM after run_studies.py (it reuses its PSS/E set-up):
+Runs after run_studies.py (it reuses its PSS/E set-up):
 
     python run_dynamics.py <study folder>
 
@@ -28,46 +28,69 @@ FAULTS = [(26, (26, 27)), (26, (26, 28)), (26, (26, 29)), (26, (25, 26)), (27, (
           (25, (25, 26)), (28, (26, 28)), (29, (26, 29)), (25, (2, 25)), (2, (2, 25))]
 
 
+CHAN_BUSES = (26, 25, 27, 888001, 888004, 888006)
+
+
+def check(what, ierr):
+    """Stop on any API error instead of writing results from a broken run."""
+    if isinstance(ierr, (tuple, list)):
+        ierr = ierr[0]
+    if ierr and ierr > 0:
+        raise RuntimeError("%s ierr=%d" % (what, ierr))
+
+
 def setup(stem, dyr):
     rs.read(stem)
-    if not rs.fnsl():
-        rs.fnsl(flat=True)
-    psspy.cong(0)
+    if not rs.fnsl() and not rs.fnsl(flat=True):
+        raise RuntimeError("%s did not solve" % stem)
+    check("cong", psspy.cong(0))
     # loads: constant impedance for P and Q (same as the reference model)
-    psspy.conl(0, 1, 1, [0, 0], [0.0, 100.0, 0.0, 100.0])
-    psspy.conl(0, 1, 2, [0, 0], [0.0, 100.0, 0.0, 100.0])
-    psspy.conl(0, 1, 3, [0, 0], [0.0, 100.0, 0.0, 100.0])
-    psspy.ordr(0)
-    psspy.fact()
-    psspy.tysl(0)
+    check("conl 1", psspy.conl(0, 1, 1, [0, 0], [0.0, 100.0, 0.0, 100.0]))
+    check("conl 2", psspy.conl(0, 1, 2, [0, 0], [0.0, 100.0, 0.0, 100.0]))
+    check("conl 3", psspy.conl(0, 1, 3, [0, 0], [0.0, 100.0, 0.0, 100.0]))
+    check("ordr", psspy.ordr(0))
+    check("fact", psspy.fact())
+    check("tysl", psspy.tysl(0))
     ierr = psspy.dyre_new([1, 1, 1, 1], os.path.join(RAW, dyr), "", "", "")
     if ierr:
         raise RuntimeError("dyre_new %s ierr=%d" % (dyr, ierr))
     psspy.dynamics_solution_param_2([99, rs._i, rs._i, rs._i, rs._i, rs._i, rs._i, rs._i],
                                     [rs._f, rs._f, 1.0 / (4 * F0), rs._f, rs._f, rs._f, rs._f,
                                      rs._f])
-    psspy.machine_array_channel([-1, 1, 0], "", "")      # angle
-    psspy.machine_array_channel([-1, 2, 0], "", "")      # PELEC
-    psspy.machine_array_channel([-1, 3, 0], "", "")      # QELEC
-    for b in (26, 25, 27, 888001, 888004, 888006):
-        psspy.voltage_channel([-1, -1, -1, b], "V%d" % b)
+    # one call per machine and quantity: the API has no "all machines" form
+    _, (mach,) = psspy.amachint(-1, 1, ["NUMBER"])
+    for code, label in ((1, "ANGL"), (2, "POWR"), (3, "VARS")):
+        for b in mach:
+            check("machine channel %s %d" % (label, b),
+                  psspy.machine_array_channel([-1, code, b], "1", "%s %d" % (label, b)))
+    _, (present,) = psspy.abusint(-1, 1, ["NUMBER"])
+    for b in CHAN_BUSES:
+        if b in present:                                 # the SMIB cases have no 25 or 27
+            check("voltage channel %d" % b,
+                  psspy.voltage_channel([-1, -1, -1, b], "V%d" % b))
+
+
+INIT_OK = {}
 
 
 def simulate(tag, stem, dyr, events, t_end):
     setup(stem, dyr)
     out = os.path.join(OUT, "dyn_%s.out" % tag)
-    psspy.strt_2([0, 1], out)
-    t = 0.0
+    # option 2 = 0: a machine without a model is an error, never netted silently
+    check("strt_2", psspy.strt_2([0, 0], out))
+    init = psspy.okstrt()
+    INIT_OK[tag] = init == 0
+    if init:
+        log(tag, "initial conditions suspect, okstrt =", init)
     for (te, kind, arg) in events:
-        psspy.run(0, te, 1000, 4, 0)
+        check("run", psspy.run(0, te, 1000, 4, 0))
         if kind == "fault":
-            psspy.dist_bus_fault(arg, 1, 0.0, [0.0, -2.0e11])
+            check("fault", psspy.dist_bus_fault(arg, 1, 0.0, [0.0, -2.0e11]))
         elif kind == "clear":
-            psspy.dist_clear_fault(1)
+            check("clear", psspy.dist_clear_fault(1))
         elif kind == "trip":
-            psspy.dist_branch_trip(arg[0], arg[1], "1")
-        t = te
-    psspy.run(0, t_end, 1000, 4, 0)
+            check("trip", psspy.dist_branch_trip(arg[0], arg[1], "1"))
+    check("run", psspy.run(0, t_end, 1000, 4, 0))
     chn = dyntools.CHNF(out)
     _sh, ids, data = chn.get_data()
     keys = sorted(k for k in data if k != "time")
@@ -80,7 +103,9 @@ def simulate(tag, stem, dyr, events, t_end):
 
 
 def angle_spread(ids, data):
-    angs = [k for k in ids if str(ids[k]).upper().startswith("ANGL")]
+    """Largest angle between synchronous machines; inverters have no rotor angle."""
+    angs = [k for k in ids if str(ids[k]).upper().startswith("ANGL")
+            and int(str(ids[k]).split()[1]) < 888001]
     spread = 0.0
     for i in range(len(data["time"])):
         vals = [data[k][i] for k in angs]
@@ -90,7 +115,10 @@ def angle_spread(ids, data):
 
 def drift(ids, data):
     pel = [k for k in ids if str(ids[k]).upper().startswith("POWR")]
-    return max(abs(data[k][-1] - data[k][0]) for k in pel) * 100.0 if pel else float("nan")
+    if not pel:
+        raise RuntimeError("no machine power channels were recorded")
+    # largest departure from the starting output at any time, not only at the end
+    return max(abs(v - data[k][0]) for k in pel for v in data[k]) * 100.0
 
 
 def main():
@@ -120,6 +148,8 @@ def main():
                     if t > 1.0 + 9 / F0 and v >= 0.9), None)
         rows.append(dict(run=name, result="V back to 0.9 pu after %s s" % rec,
                          passes=rec is not None and rec <= 5.0))
+    for r in rows:
+        r["init_ok"] = INIT_OK.get(r["run"], "")
     rs.write("dyn_summary.csv", rows)
     log("dynamics finished")
 

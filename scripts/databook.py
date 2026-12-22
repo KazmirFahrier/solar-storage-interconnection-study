@@ -116,7 +116,7 @@ def main() -> int:
     for k, v in repca1(round(M.SOLAR.qmax / M.SOLAR.mbase, 4), 0.0)[1].items():
         dyn.append(("REPCA1 (solar)", k, v, "WECC 2019 default"))
     sheet(wb, "Plant dynamics", ["Model", "Parameter", "Value", "Basis"], dyn, {1: 18, 4: 45},
-          note="Parameter order to be confirmed against the installed PSS/E Model Library. Storage uses REECCU1 with the same values where they apply.")
+          note="Parameter order checked against the PSS/E 36.7.1 Model Library. Storage uses REECC1 (REECCU1 is not in that library) with the same values where they apply; T = 200 MWh / 56 MVA = 12,857 s; SOCini 1.0, SOCmax 1.0, SOCmin 0.1 assumed (manual's example values).")
     sheet(wb, "Change log", ["Date (UTC)", "Change", "Why"], [
         ("2026-12-12", "Model built from MATPOWER case39; plant added at bus 26", "Plan"),
         ("2026-12-12", "PSU tap 1.025 -> 1.05", "Inverter terminals above 1.10 pu after several outages with the POI near 1.05 pu (TP-03/TP-04)"),

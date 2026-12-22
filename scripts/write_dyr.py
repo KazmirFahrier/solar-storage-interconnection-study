@@ -4,17 +4,16 @@ Synchronous machines: GENCLS with H from data/source/case39_machines.csv (D = 0)
 Their X'd goes into the RAW file as the machine source reactance (ZX), which is
 where GENCLS reads it.
 
-Plant: REGCA1 + REECA1 + REPCA1 for solar; REGCA1 + REECCU1 + REPCA1 for
-storage (the NYISO guideline's names). Starting parameters follow the WECC
+Plant: REGCA1 + REECA1 + REPCA1 for solar; REGCA1 + REECC1 + REPCA1 for
+storage (the NYISO guideline calls the storage model REECCU1). Starting parameters follow the WECC
 Solar PV Plant Modeling and Validation Guideline (2019) default set, which the
 guideline calls test values, not data for any plant. Each value carries its
 basis below.
 
-CHECK BEFORE USE: the order of the ICONs and CONs is written from the PSS/E
-model library as published in open-source DYR files (GridPACK, PowerfulCases);
-confirm it against the Model Library manual of the installed PSS/E release, and
-confirm that REECCU1 exists there (if not, storage uses REECA1 and the report
-says so).
+Checked against the PSS/E 36.7.1 Model Library: the ICON and CON order of
+REGCA1, REECA1, REPCA1 and GENCLS matches. REECCU1 is not in that library; its
+battery electrical control model is REECC1, which has 5 ICONs (no PFLAG) and its
+own CON list, so storage uses REECC1.
 """
 from __future__ import annotations
 
@@ -45,11 +44,27 @@ def reeca1(qmax_pu: float, pmin: float) -> tuple[dict, dict]:
     con = dict(Vdip=0.9, Vup=1.1, Trv=0.02, dbd1=-0.05, dbd2=0.05, Kqv=2.0,
                Iqh1=1.05, Iql1=-1.05, Vref0=0.0, Iqfrz=0.0, Thld=0.0, Thld2=0.0,
                Tp=0.02, QMax=qmax_pu, QMin=-qmax_pu, VMAX=1.1, VMIN=0.9,
-               Kqp=0.0, Kqi=0.1, Kvp=0.0, Kvi=40.0, Vref1=1.0, Tiq=0.02,
+               Kqp=0.0, Kqi=0.1, Kvp=0.0, Kvi=40.0, Vbias=0.0, Tiq=0.02,
                dPmax=99.0, dPmin=-99.0, PMAX=1.0, PMIN=pmin, Imax=1.1, Tpord=0.02,
                Vq1=0.0, Iq1=1.1, Vq2=0.5, Iq2=1.1, Vq3=0.9, Iq3=1.1, Vq4=1.1, Iq4=1.1,
                Vp1=0.0, Ip1=1.1, Vp2=0.5, Ip2=1.1, Vp3=0.9, Ip3=1.1, Vp4=1.1, Ip4=1.1)
     return icon, con
+
+
+STORAGE_MWH = 200.0        # plan: ~50 MW / 200 MWh
+
+
+def reecc1(qmax_pu: float, pmin: float, mbase: float) -> tuple[dict, dict]:
+    """Battery control: the REECA1 values where the parameter exists in REECC1."""
+    icon, a = reeca1(qmax_pu, pmin)
+    icon.pop("PFLAG")
+    for k in ("Iqfrz", "Thld", "Thld2", "Vbias"):
+        a.pop(k)
+    # T: seconds to empty the battery at 1 pu (MBASE), from the plan's 200 MWh.
+    # ASSUMPTION: the study gives no state of charge, so SOCini, SOCmax and SOCmin
+    # are the example values in the PSS/E 36.7.1 Model Library.
+    a.update(T=STORAGE_MWH / mbase * 3600.0, SOCini=1.0, SOCmax=1.0, SOCmin=0.1)
+    return icon, a
 
 
 def repca1(qmax_pu: float, pmin: float) -> tuple[dict, dict]:
@@ -83,12 +98,13 @@ def dyr_text(include_plant: bool = True, sync_buses=range(30, 40)) -> str:
         H, _xd, D = MACH[b]
         L.append(f"{b} 'GENCLS' '1 ' {H:.3f} {D:.3f} /")
     if include_plant:
-        for g, ctrl in ((SOLAR, "REECA1"), (STORAGE, "REECCU1")):
+        for g, ctrl in ((SOLAR, "REECA1"), (STORAGE, "REECC1")):
             qpu = round(g.qmax / g.mbase, 4)
             pmin = round(g.pmin / g.pmax, 3) if g.pmax else 0.0
             L.append(f"/ {g.name}: {g.mbase:.0f} MVA inverters, Q limit {g.qmax} MVAr = {qpu} pu")
             L.append(_line(g.bus, "REGCA1", REGCA1_ICON.values(), REGCA1.values()))
-            icon, con = reeca1(qpu, pmin)
+            icon, con = (reecc1(qpu, pmin, g.mbase) if ctrl == "REECC1"
+                         else reeca1(qpu, pmin))
             L.append(_line(g.bus, ctrl, icon.values(), con.values()))
             icon, con = repca1(qpu, pmin)
             L.append(_line(g.bus, "REPCA1", icon.values(), con.values()))

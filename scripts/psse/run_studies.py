@@ -1,7 +1,7 @@
 """Run the steady-state studies in PSS/E (TP-01, TP-02, TP-03, TP-04, TP-07).
 
-Runs inside the Windows VM with the Python that the installed PSS/E release
-supports. Usage:
+Runs on Windows with a Python that the installed PSS/E release supports (3.13 or
+3.14 x64 for PSS/E 36.7). Usage:
 
     python run_studies.py <study folder>
 
@@ -37,7 +37,8 @@ def log(*a):
 
 # ------------------------------------------------------------ find PSS/E
 def _find_psse():
-    pats = [r"C:\Program Files\PTI\PSSE*\PSSPY*", r"C:\Program Files (x86)\PTI\PSSE*\PSSPY*",
+    pats = [r"C:\Program Files\PTI\PSSE*\*\PSSPY*",      # 35 and later: PSSE36\36.7\PSSPY314
+            r"C:\Program Files\PTI\PSSE*\PSSPY*", r"C:\Program Files (x86)\PTI\PSSE*\PSSPY*",
             r"C:\Program Files\PTI\PSSE*\PSSBIN", r"C:\Program Files (x86)\PTI\PSSE*\PSSBIN",
             r"C:\Program Files\Siemens\PSSE*\PSSPY*", r"C:\Program Files\PTI\PSSEXplore*\PSSPY*",
             r"C:\Program Files (x86)\PTI\PSSEXplore*\PSSPY*"]
@@ -70,7 +71,7 @@ import psspy  # noqa: E402
 import redirect  # noqa: E402
 
 redirect.psse2py()
-psspy.psseinit(150)
+psspy.psseinit(0)            # default size level of the installed licence
 psspy.progress_output(6, "", [0, 0])     # quiet
 _i, _f, _s = psspy.getdefaultint(), psspy.getdefaultreal(), psspy.getdefaultchar()
 
@@ -80,6 +81,8 @@ log("Python:", sys.version.replace("\n", " "))
 log("started", time.strftime("%Y-%m-%d %H:%M:%S"))
 
 NORMAL, EMERG, VMIN, VMAX = 100.0, 120.0, 0.94, 1.06
+PLANT_VMIN, PLANT_VMAX = 0.90, 1.10      # plant-internal buses, as in the reference
+SWING = 31
 
 
 def write(name, rows):
@@ -106,11 +109,27 @@ def fnsl(flat=False):
 
 
 def buses():
-    _, (num,) = psspy.abusint(-1, 2, ["NUMBER"])
-    _, (vm, va) = psspy.abusreal(-1, 2, ["PU", "ANGLED"])
-    _, (name,) = psspy.abuschar(-1, 2, ["NAME"])
+    """In-service buses only, so islanded buses do not count as voltage violations."""
+    _, (num,) = psspy.abusint(-1, 1, ["NUMBER"])
+    _, (vm, va) = psspy.abusreal(-1, 1, ["PU", "ANGLED"])
+    _, (name,) = psspy.abuschar(-1, 1, ["NAME"])
     return [dict(bus=n, name=nm.strip(), vm=round(v, 5), va=round(a, 4))
             for n, nm, v, a in zip(num, name, vm, va)]
+
+
+def _labels():
+    """Branch names used by the reference tables (plant branches have their own names)."""
+    out = {}
+    for f in ("pre_base_branches.csv", "post_base_branches.csv"):
+        p = os.path.join(ROOT, "results", "reference", f)
+        if os.path.exists(p):
+            with open(p) as fh:
+                for r in csv.DictReader(fh):
+                    out[(frozenset((int(r["f"]), int(r["t"]))), r["ckt"].strip())] = r["element"]
+    return out
+
+
+LABELS = _labels()
 
 
 def branches():
@@ -119,7 +138,7 @@ def branches():
     for kind, f_int, f_real, f_char in (
             ("L", psspy.abrnint, psspy.abrnreal, psspy.abrnchar),
             ("T", psspy.atrnint, psspy.atrnreal, psspy.atrnchar)):
-        _, (fb, tb) = f_int(-1, 1, 1, 1 if kind == "L" else 1, 1, ["FROMNUMBER", "TONUMBER"])
+        _, (fb, tb) = f_int(-1, 1, 1, 1, 1, ["FROMNUMBER", "TONUMBER"])
         _, (ckt,) = f_char(-1, 1, 1, 1, 1, ["ID"])
         _, (p, q, mva, rate) = f_real(-1, 1, 1, 1, 1, ["P", "Q", "MVA", "RATEA"])
         # flows at the other end: swap orientation (ties=1 owner=1 flag=1 entry=2 = both ends)
@@ -130,7 +149,8 @@ def branches():
         for a, b, c, pp, qq, m, r in zip(fb, tb, ckt, p, q, mva, rate):
             m2 = other.get((b, a, c.strip()), m)
             big = max(m, m2)
-            rows.append(dict(element="%s %d-%d" % (kind, a, b), ckt=c.strip(), f=a, t=b,
+            name = LABELS.get((frozenset((a, b)), c.strip()), "%s %d-%d" % (kind, a, b))
+            rows.append(dict(element=name, kind=kind, ckt=c.strip(), f=a, t=b,
                              p_from=round(pp, 2), q_from=round(qq, 2), mva=round(big, 1),
                              rate_a=r, pct=round(100 * big / r, 1) if r else ""))
     return rows
@@ -158,10 +178,41 @@ def open_element(kind, a, b=None, ckt="1"):
     if kind == "L":
         return psspy.branch_chng_3(a, b, ckt, [0, _i, _i, _i, _i, _i], [_f] * 12, [_f] * 12, _s)
     if kind == "T":
-        return psspy.two_winding_chng_6(a, b, ckt, [0] + [_i] * 15, [_f] * 24, [_f] * 12,
-                                        _s, _s)
+        # 16 integers, 21 reals, 12 ratings; returns (ierr, realaro)
+        return psspy.two_winding_chng_6(a, b, ckt, [0] + [_i] * 15, [_f] * 21, [_f] * 12,
+                                        _s, _s)[0]
     # machine
-    return psspy.machine_chng_3(a, "1", [0, _i, _i, _i, _i, _i, _i], [_f] * 17, _s)
+    ierr = psspy.machine_chng_3(a, "1", [0] + [_i] * 6, [_f] * 17)
+    return ierr or pickup(a)
+
+
+def pickup(tripped):
+    """Share the lost MW over the synchronous machines in proportion to Pmax.
+
+    Same governor pickup as scripts/contingency.py: the swing machine's share is
+    left to the solution, and inverter-based machines (888xxx) do not respond.
+    """
+    _, (bus, st) = psspy.amachint(-1, 4, ["NUMBER", "STATUS"])
+    _, (pg, pmax) = psspy.amachreal(-1, 4, ["PGEN", "PMAX"])
+    lost = next(p for b, p in zip(bus, pg) if b == tripped)
+    pick = [(b, p, m) for b, s, p, m in zip(bus, st, pg, pmax)
+            if s and b != tripped and b < 888001]
+    tot = sum(m for _b, _p, m in pick)
+    for b, p, m in pick:
+        if b == SWING:
+            continue
+        ierr = psspy.machine_chng_3(b, "1", [_i] * 7, [p + lost * m / tot] + [_f] * 16)
+        if ierr > 0:
+            return ierr
+    return 0
+
+
+def drop_islands():
+    """Disconnect islands that have no swing bus (activity TREE)."""
+    ierr, n = psspy.tree(1, -1)
+    while ierr == 0 and n > 0:
+        ierr, n = psspy.tree(2, 1)
+    return ierr
 
 
 def screen(stem, tag):
@@ -173,35 +224,63 @@ def screen(stem, tag):
     write("%s_buses.csv" % tag, buses())
     write("%s_branches.csv" % tag, branches())
     write("%s_gens.csv" % tag, machines())
-    elems = [(r["element"][0], r["f"], r["t"], r["ckt"]) for r in branches()]
-    gens = [m["bus"] for m in machines() if m["bus"] not in (31, 39)]
     summary, viol = [], []
-    ctgs = [("%s %d-%d" % e[:3], e) for e in elems] + [("G %d" % g, ("G", g, None, "1"))
-                                                      for g in gens]
-    for name, (kind, a, b, ckt) in ctgs:
-        psspy.case(base)
-        open_element(kind, a, b, ckt)
-        conv = fnsl()
-        if not conv:
-            summary.append(dict(case=tag, contingency=name, converged=False))
-            continue
-        br = branches()
-        bs = [r for r in buses() if r["bus"] < 888001]
+
+    def record(name, br, bs, islanded, limit):
         worst = max(br, key=lambda r: r["pct"] or 0)
-        lo = min(bs, key=lambda r: r["vm"])
-        hi = max(bs, key=lambda r: r["vm"])
-        summary.append(dict(case=tag, contingency=name, converged=True,
+        # lowest/highest voltage on buses 1-29, as in the reference summary; the
+        # limits are still checked on every in-service bus below
+        net = [r for r in bs if r["bus"] < 30]
+        lo, hi = min(net, key=lambda r: r["vm"]), max(net, key=lambda r: r["vm"])
+        summary.append(dict(case=tag, contingency=name, converged=True, islanded=islanded,
                             max_pct=worst["pct"], max_branch=worst["element"],
-                            vmin=lo["vm"], vmin_bus=lo["bus"], vmax=hi["vm"], vmax_bus=hi["bus"]))
+                            vmin=round(lo["vm"], 4), vmin_bus=lo["bus"],
+                            vmax=round(hi["vm"], 4), vmax_bus=hi["bus"]))
         for r in br:
-            if r["pct"] and r["pct"] > EMERG:
+            if r["pct"] and r["pct"] > limit:
                 viol.append(dict(case=tag, contingency=name, kind="thermal",
-                                 element=r["element"], value=r["pct"], limit=EMERG))
+                                 element=r["element"], value=r["pct"], limit=limit))
         for r in bs:
-            if r["vm"] < VMIN or r["vm"] > VMAX:
-                viol.append(dict(case=tag, contingency=name, kind="voltage",
-                                 element="bus %d" % r["bus"], value=r["vm"],
-                                 limit=VMIN if r["vm"] < VMIN else VMAX))
+            plant = r["bus"] >= 888001
+            lo_lim, hi_lim = (PLANT_VMIN, PLANT_VMAX) if plant else (VMIN, VMAX)
+            if r["vm"] < lo_lim - 1e-6 or r["vm"] > hi_lim + 1e-6:
+                viol.append(dict(case=tag, contingency=name,
+                                 kind="plant voltage" if plant else "voltage",
+                                 element="bus %d" % r["bus"], value=round(r["vm"], 4),
+                                 limit=lo_lim if r["vm"] < lo_lim else hi_lim))
+
+    def failed(name, why):
+        log("  %s %s: %s" % (tag, name, why))
+        summary.append(dict(case=tag, contingency=name, converged=False, islanded=why,
+                            max_pct="", max_branch="", vmin="", vmin_bus="", vmax="", vmax_bus=""))
+
+    if not ok:
+        failed("N-0 (base)", "base case did not solve")
+        return summary, viol
+    br0, bs0 = branches(), buses()
+    all_buses = {r["bus"] for r in bs0}
+    record("N-0 (base)", br0, bs0, "", NORMAL)
+    gens = [m["bus"] for m in machines() if m["bus"] not in (SWING, 39)]
+    ctgs = [(r["element"] + (" ckt " + r["ckt"] if r["ckt"] != "1" else ""),
+             (r["kind"], r["f"], r["t"], r["ckt"])) for r in br0]
+    ctgs += [("G %d" % g, ("G", g, None, "1")) for g in gens]
+    for name, (kind, a, b, ckt) in ctgs:
+        ierr = psspy.case(base)
+        if ierr:
+            raise RuntimeError("case %s ierr=%d" % (base, ierr))
+        ierr = open_element(kind, a, b, ckt)
+        if ierr > 0:
+            raise RuntimeError("could not open %s, ierr=%d" % (name, ierr))
+        drop_islands()
+        _, (left,) = psspy.abusint(-1, 1, ["NUMBER"])
+        lost = sorted(all_buses - set(left))
+        if len(left) < len(all_buses) / 2.0:
+            failed(name, "swing bus islanded")
+            continue
+        if not fnsl():
+            failed(name, "did not converge")
+            continue
+        record(name, branches(), buses(), " ".join(map(str, lost)), EMERG)
     return summary, viol
 
 
