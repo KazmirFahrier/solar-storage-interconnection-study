@@ -2,24 +2,30 @@ run,result,passes,init_ok
 flat_pre,max drift 0.0017 MW,True,True
 flat_plant,max drift 0.0023 MW,True,True
 pre_f26_26_27,max angle spread 89.8 deg,True,True
-plant_f26_26_27,max angle spread 84.7 deg,True,True
+plant_f26_26_27,max angle spread 84.6 deg,True,True
 pre_f26_26_28,max angle spread 109.4 deg,True,True
-plant_f26_26_28,max angle spread 96.0 deg,True,True
+plant_f26_26_28,max angle spread 96.7 deg,True,True
 pre_f26_26_29,max angle spread 12215.3 deg,False,True
-plant_f26_26_29,max angle spread 104.5 deg,True,True
+plant_f26_26_29,max angle spread 105.5 deg,True,True
 pre_f26_25_26,max angle spread 90.8 deg,True,True
-plant_f26_25_26,max angle spread 81.9 deg,True,True
+plant_f26_25_26,max angle spread 82.6 deg,True,True
 pre_f27_26_27,max angle spread 80.0 deg,True,True
-plant_f27_26_27,max angle spread 80.1 deg,True,True
+plant_f27_26_27,max angle spread 79.8 deg,True,True
 pre_f25_25_26,max angle spread 73.5 deg,True,True
-plant_f25_25_26,max angle spread 70.8 deg,True,True
+plant_f25_25_26,max angle spread 71.5 deg,True,True
 pre_f28_26_28,max angle spread 103.2 deg,True,True
-plant_f28_26_28,max angle spread 93.2 deg,True,True
+plant_f28_26_28,max angle spread 94.2 deg,True,True
 pre_f29_26_29,max angle spread 15151.6 deg,False,True
-plant_f29_26_29,max angle spread 116.9 deg,True,True
+plant_f29_26_29,max angle spread 118.5 deg,True,True
 pre_f25_2_25,max angle spread 106.2 deg,True,True
-plant_f25_2_25,max angle spread 102.4 deg,True,True
+plant_f25_2_25,max angle spread 104.1 deg,True,True
 pre_f2_2_25,max angle spread 97.4 deg,True,True
-plant_f2_2_25,max angle spread 96.0 deg,True,True
-usability_scr3,"POI voltage stays below 0.9 pu; at 20 s V 0.889 pu, plant 191.8 MW (203.3 before)",False,True
+plant_f2_2_25,max angle spread 97.9 deg,True,True
+usability_scr3,"POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.964 pu, plant 202.9 MW (203.3 before)",True,True
+nudge_scr3,"1 MVAr for 0.1 s: at 20 s V 0.9645 pu (0.9645 before), plant 203.3 MW (203.3 before), swing 0.0000 pu",True,True
 usability_scr10,"POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.990 pu, plant 202.9 MW (203.3 before)",True,True
+nudge_scr10,"1 MVAr for 0.1 s: at 20 s V 0.9901 pu (0.9901 before), plant 203.3 MW (203.3 before), swing 0.0000 pu",True,True
+usability_scr3_design,"POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.999 pu, plant 202.9 MW (203.3 before)",True,True
+nudge_scr3_design,"1 MVAr for 0.1 s: at 20 s V 0.9990 pu (0.9990 before), plant 203.3 MW (203.3 before), swing 0.0000 pu",True,True
+usability_scr10_design,"POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 1.008 pu, plant 202.9 MW (203.3 before)",True,True
+nudge_scr10_design,"1 MVAr for 0.1 s: at 20 s V 1.0077 pu (1.0077 before), plant 203.3 MW (203.3 before), swing 0.0000 pu",True,True

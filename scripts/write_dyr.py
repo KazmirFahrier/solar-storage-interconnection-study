@@ -71,7 +71,10 @@ def repca1(qmax_pu: float, pmin: float) -> tuple[dict, dict]:
     # voltage control at the POI (RefFlag 1), no line-drop compensation,
     # frequency response on (Fflag 1); branch for measured P/Q = the gen tie.
     icon = dict(IREG=POI, FROMBUS=888001, TOBUS=POI, CKT="1", VCFlag=0, RefFlag=1, Fflag=1)
-    con = dict(Tfltr=0.02, Kp=18.0, Ki=5.0, Tft=0.0, Tfv=0.05, Vfrz=0.0, Rc=0.0, Xc=0.0,
+    # Kp 3, not the WECC example value of 18: with 18 the plant is unstable at SCR 3
+    # (limit between 7.5 and 8). 3 keeps a gain margin of about 2.5; see
+    # results/psse/scr3_investigation/README.md.
+    con = dict(Tfltr=0.02, Kp=3.0, Ki=5.0, Tft=0.0, Tfv=0.05, Vfrz=0.0, Rc=0.0, Xc=0.0,
                Kc=0.02, emax=0.1, emin=-0.1, dbd1=0.0, dbd2=0.0, Qmax=qmax_pu, Qmin=-qmax_pu,
                Kpg=0.1, Kig=0.05, Tp=0.25, fdbd1=-0.0006, fdbd2=0.0006, femax=99.0,
                femin=-99.0, Pmax=1.0, Pmin=pmin, Tlag=0.1, Ddn=20.0, Dup=0.0 if pmin >= 0 else 20.0)

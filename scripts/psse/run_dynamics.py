@@ -88,6 +88,8 @@ def simulate(tag, stem, dyr, events, t_end):
         check("run", psspy.run(0, te, 1000, 4, 0))
         if kind == "fault":
             check("fault", psspy.dist_bus_fault(arg, 1, 0.0, [0.0, -2.0e11]))
+        elif kind == "reactor":                          # small disturbance: (bus, MVAr)
+            check("reactor", psspy.dist_bus_fault(arg[0], 1, 0.0, [0.0, -arg[1]]))
         elif kind == "clear":
             check("clear", psspy.dist_clear_fault(1))
         elif kind == "trip":
@@ -132,6 +134,50 @@ def recovery(time, volt, t_clear, level=0.9):
     return max(below) - t_clear if below else 0.0
 
 
+def plant_traces(ids, data):
+    """Time, POI voltage and total plant MW."""
+    vk = next(k for k in ids if str(ids[k]).strip().upper() == "V26")
+    pel = [k for k in ids if str(ids[k]).upper().startswith("POWR 888")]
+    return data["time"], data[vk], [100.0 * sum(p) for p in zip(*(data[k] for k in pel))]
+
+
+def swing(time, y, last=2.0):
+    """Peak-to-peak over the last seconds of the run."""
+    end = [v for t, v in zip(time, y) if t >= time[-1] - last]
+    return max(end) - min(end)
+
+
+MAX_SWING = 0.005        # pu of POI voltage over the last 2 s; more is a sustained oscillation
+
+
+def fault_test(name, run):
+    """Pass: voltage back to 0.9 pu for good within 5 s, plant power within 5% of its
+    pre-fault value at 20 s, and no sustained oscillation. Voltage alone is not enough:
+    some settings hold the voltage and lose half the plant."""
+    time, v, p = plant_traces(*run)
+    rec, osc = recovery(time, v, 1.0 + 9 / F0), swing(time, v)
+    ok = (rec is not None and rec <= 5.0 and abs(p[-1] - p[0]) <= 0.05 * abs(p[0]) and osc <= MAX_SWING)
+    res = "POI voltage %s; at 20 s V %.3f pu, plant %.1f MW (%.1f before)" % (
+        "stays below 0.9 pu" if rec is None else "back above 0.9 pu for good %.3f s after clearing" % rec,
+        v[-1], p[-1], p[0])
+    if osc > MAX_SWING:
+        res += "; still swinging %.3f pu" % osc
+    log(name, res)
+    return dict(run=name, result=res, passes=ok)
+
+
+def nudge_test(name, run):
+    """Small-disturbance stability: after 1 MVAr for 0.1 s the plant must return to where
+    it started. The flat run cannot show this, because nothing disturbs it."""
+    time, v, p = plant_traces(*run)
+    osc = swing(time, v)
+    ok = abs(v[-1] - v[0]) < 0.002 and abs(p[-1] - p[0]) < 2.0 and osc < 0.001
+    res = "1 MVAr for 0.1 s: at 20 s V %.4f pu (%.4f before), plant %.1f MW (%.1f before), swing %.4f pu" % (
+        v[-1], v[0], p[-1], p[0], osc)
+    log(name, res)
+    return dict(run=name, result=res, passes=ok)
+
+
 def main():
     rows = []
     for tag, stem, dyr in (("flat_pre", "case39_pre", "case39_pre.dyr"),
@@ -150,19 +196,16 @@ def main():
             sp = angle_spread(ids, data)
             rows.append(dict(run=name, result="max angle spread %.1f deg" % sp, passes=sp < 180))
             log(name, "spread", sp)
-    for scr in (3, 10):
-        name = "usability_scr%d" % scr
-        ids, data = simulate(name, "smib_scr%d" % scr, "smib.dyr",
-                             [(1.0, "fault", 26), (1.0 + 9 / F0, "clear", None)], 20.0)
-        vk = [k for k in ids if "V26" in str(ids[k]).upper()][0]
-        rec = recovery(data["time"], data[vk], 1.0 + 9 / F0)
-        pel = [k for k in ids if str(ids[k]).upper().startswith("POWR 888")]
-        p0, p1 = (100.0 * sum(data[k][i] for k in pel) for i in (0, -1))
-        res = "POI voltage %s; at 20 s V %.3f pu, plant %.1f MW (%.1f before)" % (
-            "stays below 0.9 pu" if rec is None else "back above 0.9 pu for good %.3f s after clearing" % rec,
-            data[vk][-1], p1, p0)
-        rows.append(dict(run=name, result=res, passes=rec is not None and rec <= 5.0))
-        log(name, res)
+    # "_design": main transformer tap 1.05 and the collector capacitor in service (TP-03)
+    for suffix in ("", "_design"):
+        for scr in (3, 10):
+            stem = "smib_scr%d%s" % (scr, suffix)
+            name = "usability_scr%d%s" % (scr, suffix)
+            rows.append(fault_test(name, simulate(name, stem, "smib.dyr", [
+                (1.0, "fault", 26), (1.0 + 9 / F0, "clear", None)], 20.0)))
+            name = "nudge_scr%d%s" % (scr, suffix)
+            rows.append(nudge_test(name, simulate(name, stem, "smib.dyr", [
+                (1.0, "reactor", (26, 1.0)), (1.1, "clear", None)], 20.0)))
     for r in rows:
         r["init_ok"] = INIT_OK.get(r["run"], "")
     rs.write("dyn_summary.csv", rows)

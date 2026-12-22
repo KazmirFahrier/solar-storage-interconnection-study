@@ -12,7 +12,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from model import BASE_MVA, Case, load_case39, plant_case, test_system
+from model import BASE_MVA, COL_CAP_MVAR, PSU_TAP_DESIGN, Case, load_case39, plant_case, test_system
 from powerflow import solve, solved_case
 from write_dyr import MACH
 
@@ -122,6 +122,11 @@ CASES = {
                            "plant at 200 MW, reduction taken at bus 39"),
     "smib_scr3": (lambda: test_system(3.0), "plant on a test system, SCR 3"),
     "smib_scr10": (lambda: test_system(10.0), "plant on a test system, SCR 10"),
+    # the same with the selected plant design (TP-03): tap 1.05 and the collector capacitor in service
+    "smib_scr3_design": (lambda: test_system(3.0, psu_tap=PSU_TAP_DESIGN, col_cap_mvar=COL_CAP_MVAR),
+                         "plant on a test system, SCR 3, selected design"),
+    "smib_scr10_design": (lambda: test_system(10.0, psu_tap=PSU_TAP_DESIGN, col_cap_mvar=COL_CAP_MVAR),
+                          "plant on a test system, SCR 10, selected design"),
 }
 
 

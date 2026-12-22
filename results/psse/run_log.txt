@@ -38,3 +38,38 @@ plant_f2_2_25 spread 96.01879787445068
 usability_scr3 POI voltage stays below 0.9 pu; at 20 s V 0.889 pu, plant 191.8 MW (203.3 before)
 usability_scr10 POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.990 pu, plant 202.9 MW (203.3 before)
 dynamics finished
+Portfolio study of a public test system and a fictional plant. Not a study of any real project.
+PSS/E version: ('PSS(R)E Xplore                  ', 36, 7, 1, 'September 17, 2026            ', '2026_09_17_1737_a77d01c3                                                                                                            ')
+Python: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+started 2026-12-21 21:08:59
+flat_pre drift MW 0.00171661376953125
+flat_plant drift MW 0.002288818359375
+pre_f26_26_27 spread 89.83136415481567
+plant_f26_26_27 spread 84.60342121124268
+pre_f26_26_28 spread 109.4279146194458
+plant_f26_26_28 spread 96.70711040496826
+pre_f26_26_29 spread 12215.280090332031
+plant_f26_26_29 spread 105.4730521440506
+pre_f26_25_26 spread 90.83239889144897
+plant_f26_25_26 spread 82.59968614578247
+pre_f27_26_27 spread 80.01859712600708
+plant_f27_26_27 spread 79.7668867111206
+pre_f25_25_26 spread 73.48044538497925
+plant_f25_25_26 spread 71.4542236328125
+pre_f28_26_28 spread 103.19671154022217
+plant_f28_26_28 spread 94.19172143936157
+pre_f29_26_29 spread 15151.6396484375
+plant_f29_26_29 spread 118.45023813843727
+pre_f25_2_25 spread 106.24307435750961
+plant_f25_2_25 spread 104.10049176216125
+pre_f2_2_25 spread 97.39054203033447
+plant_f2_2_25 spread 97.88032531738281
+usability_scr3 POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.964 pu, plant 202.9 MW (203.3 before)
+nudge_scr3 1 MVAr for 0.1 s: at 20 s V 0.9645 pu (0.9645 before), plant 203.3 MW (203.3 before), swing 0.0000 pu
+usability_scr10 POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.990 pu, plant 202.9 MW (203.3 before)
+nudge_scr10 1 MVAr for 0.1 s: at 20 s V 0.9901 pu (0.9901 before), plant 203.3 MW (203.3 before), swing 0.0000 pu
+usability_scr3_design POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 0.999 pu, plant 202.9 MW (203.3 before)
+nudge_scr3_design 1 MVAr for 0.1 s: at 20 s V 0.9990 pu (0.9990 before), plant 203.3 MW (203.3 before), swing 0.0000 pu
+usability_scr10_design POI voltage back above 0.9 pu for good 0.000 s after clearing; at 20 s V 1.008 pu, plant 202.9 MW (203.3 before)
+nudge_scr10_design 1 MVAr for 0.1 s: at 20 s V 1.0077 pu (1.0077 before), plant 203.3 MW (203.3 before), swing 0.0000 pu
+dynamics finished
