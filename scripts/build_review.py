@@ -34,7 +34,8 @@ CHECKLIST = [
      "Data book Criteria", "partly: LTE assumed 120% of rate A (source has none)"),
     ("Plant-caused violations separated from existing ones, with mitigation", "PSC 24-T-0120 scope",
      "Report s.7, n1_plant_effect.csv, runback.csv", "met"),
-    ("Dispatch sensitivity", "Plan; PSC 24-T-0120 scope", "Report s.7 (two dispatches)", "met"),
+    ("Dispatch sensitivity", "Plan; PSC 24-T-0120 scope", "Report s.7, s.9 (two dispatches)",
+     "partly: N-1 in both tools; stability for the second dispatch in the reference model only"),
     ("P2-P7 events (bus faults, stuck breaker, overlapping outages, common structure)", "TPL-001 Table 1",
      "-", "not covered (no breaker/bus-section data in the test system; N-1-1 is a stretch item)"),
     ("Reactive capability 0.95 pf lagging and leading at the main transformer high side",
@@ -45,10 +46,10 @@ CHECKLIST = [
      "NYISO Modeling Guidelines; WECC guideline", "write_dyr.py, data book",
      "partly: generic WECC defaults; parameter order " + ("checked in PSS/E" if PSS_DYN else "to confirm in PSS/E")),
     ("Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs",
-     "NYISO Modeling Guidelines s.8", "Report s.8", ("partly: flat run and faults at SCR 3 and 10 pass in PSS/E with REPCA1 Kp = 3; reactive limit runs "
-      "not made in PSS/E" if PSS_DYN else "reference only; " + PEND)),
+     "NYISO Modeling Guidelines s.8", "Report s.8", ("partly: flat run and faults at SCR 3 and 10 pass in PSS/E with REPCA1 Kp = 3; some pass marks "
+      "broader than NYISO's (report s.8); reactive limit and storage charging runs not made" if PSS_DYN else "reference only; " + PEND)),
     ("Three-phase faults with normal clearing; stable, damped response", "NYSRC Table B-1; TPL-001 R4",
-     "Report s.9", ("partly: PSS/E and the reference agree for all 20 runs; classical machines only" if PSS_DYN else
+     "Report s.9", ("partly: PSS/E and the reference agree for all 20 runs (proportional dispatch); classical machines only" if PSS_DYN else
       "reference only (classical machines); " + PEND)),
     ("Inverter-based resource performance (ride-through, IEEE 2800-2022)", "NYSRC B.5",
      "-", "not covered (generic models; IEEE 2800 conformance needs vendor models)"),
@@ -61,11 +62,13 @@ COMMENTS = [
     # (no, location, comment, response, status)
     (1, "Data book / criteria", "Emergency rating of 120% of rate A is an assumption. A real filing would use "
      "the owner's LTE ratings; overloads between 100% and 120% would change classification.",
-     "Accepted. Stated in TP-00 and the report. The two plant-caused overloads (134%, 127%) exceed 120% by a "
-     "wide margin, so the finding does not depend on the exact LTE value.", "closed"),
+     "Accepted. Stated in TP-00 and the report. With the proportional dispatch the two plant-caused overloads (134%, "
+     "127%) hold for any LTE up to about 127%. The rest depends on it: with the bus 39 dispatch line 2-3 is at 120.1%, "
+     "the run-back size follows the LTE, and below about 118% the loss of line 2-25 (line 26-27 at 109.9%, or 117.8% "
+     "with the bus 39 dispatch) could become a violation too.", "closed"),
     (2, "Base case", "The swing machine at bus 31 produces about 678 MW against a 646 MW Pmax in the source data.",
      "Accepted; it is the published case's dispatch. Reported in TP-01. The plant's proportional dispatch "
-     "lowers it.", "closed"),
+     "does not relieve it: 679.0 MW with the plant against 677.9 MW before.", "closed"),
     (3, "TP-02 / TP-04", "Transformer 6-31 islands the swing bus and is not solved.",
      "Accepted. A real study would move the swing or model the unit's step-up as part of the machine. "
      "Listed as not solved, the same in every case.", "closed"),
@@ -77,7 +80,9 @@ COMMENTS = [
      "Partly answered: report names both options and the re-rating alternative for line 2-25. Arming, timing "
      "and ownership are outside a planning study.", "open"),
     (6, "TP-04 voltage", "Small high voltages at bus 25 (up to 1.070 pu) are new with the plant.",
-     "Tested a lower POI schedule (1.04 pu); it did not clear them and pushed the inverters below 0.90 pu. "
+     "Tested a lower POI schedule (1.04 pu). It removed one and brought the other to 1.0609 pu, below its value "
+     "before the plant (1.0642), but pushed the inverters to 0.885 and 0.880 pu after line 26-27 trips and bus 20 just "
+     "below 0.94 pu after transformer 20-34 trips, so it was not adopted. "
      "Recommendation: coordinated schedule for machine 37. Not modelled further.", "open"),
     (7, "TP-03", "Reactive capability was checked with the POI held at 1.0 pu. NYISO may ask for the range of "
      "POI voltages in its guideline.", "Accepted as a gap; a sweep of POI voltage 0.95-1.05 pu is a small "
@@ -86,8 +91,10 @@ COMMENTS = [
      "They set expectations only.", "Agreed. PSS/E with GENCLS and the WECC generic models is the result of "
      "record; " + ("now run" if PSS_DYN else "pending the PSS/E installation") + ".", "open" if not PSS_DYN else "closed"),
     (9, "TP-06", "Faults at bus 26 or 29 cleared by opening line 26-29 are unstable at 5 cycles before the plant "
-     "(reference model).", "Pre-existing in the test system; the plant improves it. A real study would check "
-     "with detailed machine and exciter models (stretch item).", "open"),
+     "(reference model).", "Pre-existing in the test system. They become stable with the plant only because the "
+     "proportional dispatch turns machine 38 down by 30 MW; with the bus 39 dispatch they stay unstable and a bus 25 "
+     "fault (line 2-25) also loses synchronism (reference model). That case still has to be run in PSS/E. A real study "
+     "would check with detailed machine and exciter models (stretch item).", "open"),
     (10, "Plant data", "Collector and GSU equivalents are assumed, not built from a collector layout.",
      "Accepted for a fictional plant; WECC's equivalencing method is cited.", "closed"),
     (11, "Scope", "No short-circuit, N-1-1, transfer or EMT analysis.",
@@ -98,8 +105,8 @@ if PSS_DYN:
     COMMENTS.append(
         (12, "TP-05", "With REPCA1 Kp = 18 the plant fails the 9-cycle POI fault test at SCR 3 in PSS/E: the POI "
          "voltage settles at 0.889 pu.", "Cause found: the voltage control loop is unstable at SCR 3 above a gain of about "
-         "7.5. Kp set to 3 for a margin of about 2.5; all tests pass. Voltage recovery is slower (1.094 against 1.067 pu five "
-         "seconds after the bus 26 fault).", "closed"))
+         "7.5. Kp set to 3 for a margin of about 2.5; all tests pass. The POI voltage is held "
+         "less tightly (1.000 to 1.110 pu from 1 to 5 s after the bus 26 fault, against 1.021 to 1.092).", "closed"))
     COMMENTS.append(
         (13, "TP-05", "After an SCR 3 fault clears, the POI reaches 1.16 pu and the inverter terminals 1.20 pu. Would the "
          "inverters stay connected?", "Not checked: no overvoltage trip is modelled. SCR 3 is also at the edge of the "

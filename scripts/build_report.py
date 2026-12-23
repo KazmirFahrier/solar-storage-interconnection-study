@@ -81,6 +81,7 @@ def main() -> int:
     flat = rd(REF / "stability_flat.csv")
     faults = rd(REF / "stability_faults.csv")
     usab = rd(REF / "usability_tests.csv")
+    disp = rd(REF / "stability_dispatch.csv")
     pbase = rd(REF / "pre_branches.csv")
     pss_sum = rd(PSS / "n1_summary.csv")
     pss_dyn = rd(PSS / "dyn_summary.csv")
@@ -109,11 +110,26 @@ def main() -> int:
                key=lambda r: float(r["vmin"]))
     pp = val[0] if val else {}
     worse = [(a, b) for a, b in zip(faults[0::2], faults[1::2]) if float(b["cct_cyc"]) < float(a["cct_cyc"]) - 0.25]
-    cct_text = ("the plant lowers no critical clearing time near the POI." if not worse else
-                "the plant lowers the critical clearing time for " + "; ".join(
+    same = [(a, b) for a, b in zip(faults[0::2], faults[1::2])
+            if abs(float(b["cct_cyc"]) - float(a["cct_cyc"])) <= 0.25]
+    cct_text = ("with the proportional dispatch, no critical clearing time near the POI falls." if not worse else
+                "with the proportional dispatch, the critical clearing time falls for " + "; ".join(
                     f"a fault at bus {a['fault_bus']} cleared by {a['cleared_by']} ({float(a['cct_cyc']):.1f} to "
                     f"{float(b['cct_cyc']):.1f} cycles)" for a, b in worse) +
-                ", still above the 5-cycle clearing time; it raises the rest.")
+                ", still above the 5-cycle clearing time" +
+                "".join(f", does not change for a fault at bus {a['fault_bus']} cleared by {a['cleared_by']}" for a, b in same) +
+                f", and rises for the other {len(faults) // 2 - len(worse) - len(same)}.")
+
+    def dispatch_row(case, fb, trip):
+        return next(r for r in disp if r["case"] == case and r["fault_bus"] == fb and r["cleared_by"] == trip)
+
+    def loading(case, outage):
+        return float(next(r["max_pct"] for r in summ if r["case"] == case and r["contingency"] == outage))
+
+    out225 = {c: loading(c, "L 2-25") for c in ("pre-plant", "plant, proportional", "plant, bus 39")}
+    pg38 = {tag: float(next(g["pg"] for g in rd(REF / f"{tag}_base_gens.csv") if g["bus"] == "38"))
+            for tag in ("pre", "post")}
+    lost39 = [r for r in disp if r["case"] == "plant, bus 39" and r["stable"] == "False"]
 
     dyn = {r["run"]: r for r in pss_dyn}
     usability_ok = all(dyn.get(k, {}).get("passes") == "True" for k in (
@@ -132,6 +148,14 @@ def main() -> int:
             return pending
         return ("yes" if p["passes"] == "True" else "NO")
 
+    def q_change(run):
+        """Largest MVAr change of either inverter group from the start to the end of a PSS/E run."""
+        rows = rd(PSS / f"dyn_{run}.csv")
+        cols = [k for k in rows[0] if k.split()[0] == "VARS" and int(k.split()[1]) > 888000]
+        return max(abs(float(rows[-1][k]) - float(rows[0][k])) for k in cols) * M.BASE_MVA
+
+    q_shift = {(n, d): q_change(f"usability_scr{n}{d}") for n in (3, 10) for d in ("", "_design")} if usability_ok else {}
+
     s = []
     s.append(Paragraph("Interconnection study of a 200 MW solar-plus-storage plant on the IEEE 39-bus system", ss["Title"]))
     s.append(Paragraph("TP-08 study report: power flow, N-1 contingency analysis, reactive capability and stability", P))
@@ -148,7 +172,8 @@ def main() -> int:
         f"{n_pre_120} above the 120% emergency limit; transformer 6-31 islands the swing machine. The lowest "
         f"post-contingency voltage is {float(vlow['vmin']):.3f} pu at bus {vlow['vmin_bus']} with {vlow['contingency']} out.",
         f"With the plant at 200 MW, losing line 26-27 loads line 2-25 to {float(l2627['proportional']['L 2-25 %']):.0f}% "
-        f"and line 2-3 to {float(l2627['proportional']['L 2-3 %']):.0f}% of rate A: the only thermal violations the plant causes. "
+        f"and line 2-3 to {float(l2627['proportional']['L 2-3 %']):.0f}% of rate A: the only thermal violations the plant causes at the assumed 120% "
+        f"emergency rating. "
         f"Running the plant back to {rb_prop:.0f} MW on that outage clears both ({rb_39:.0f} MW if the reduction "
         f"was taken at bus 39).",
         f"At full output the plant reaches only {float(nocap['lag_q_full_cap']):.1f} MVAr at the main transformer "
@@ -156,15 +181,17 @@ def main() -> int:
         f"tap 1.05 plus a 20 MVAr switched capacitor (2 x 10 MVAr) at the collector bus meets 0.95 pf both ways "
         f"with inverter terminals inside 0.90-1.10 pu.",
         f"Reference stability check (classical machines): {cct_text} A fault at bus 26 or 29 cleared by opening line 26-29 is unstable at 5-cycle clearing before the plant "
-        "and stable with it (under one cycle of margin for the bus 29 fault), because the plant's MW displace synchronous output. " +
-        (f"PSS/E with the WECC generic plant models gives the same stable or unstable verdict in {n_same} of {len(faults)} fault runs."
+        "and stable with it (under one cycle of margin for the bus 29 fault). That gain comes from the dispatch, not from the "
+        f"plant: it turns machine 38 down from {pg38['pre']:.0f} to {pg38['post']:.0f} MW. With the reduction at bus 39 instead, "
+        f"{len(lost39)} of the ten faults are unstable (section 9). " +
+        (f"PSS/E with the WECC generic plant models gives the same stable or unstable verdict in {n_same} of {len(faults)} fault runs with the proportional dispatch."
          if pss_faults else "PSS/E runs with the WECC generic plant models will confirm or replace these numbers."),
     ]
     if usability_ok:
         bullets.append(
             "PSS/E model tests: with the WECC example gain (REPCA1 Kp = 18) the plant did not recover from a 9-cycle POI "
             "fault at a short-circuit ratio (SCR) of 3. The cause was an unstable voltage control loop. With Kp = 3 the "
-            "flat run, fault and small-disturbance tests all pass at SCR 3 and 10. Voltage recovery is slower, and the "
+            "flat run, fault and small-disturbance tests all pass at SCR 3 and 10. The POI voltage is held less tightly, and the "
             "inverter models are at the edge of their valid range at SCR 3 (section 8).")
     for b in bullets:
         s.append(Paragraph("&bull; " + b, P))
@@ -173,9 +200,11 @@ def main() -> int:
         "A fictional 200 MW solar-plus-storage plant (about 150 MW of solar and 50 MW / 200 MWh of storage) "
         "connects at existing 345 kV bus 26 of the public IEEE 39-bus New England test system. Real New York "
         "network models are restricted under NYISO's Reliability Analysis Data Manual, so the network is the "
-        "public test case; the plant model, the tests and the criteria follow NYISO's Modeling Guidelines for "
-        "Interconnection Data (v1.2), NYSRC's Reliability Rules (v48, Rule B.1, Tables B-1/B-2), NERC TPL-001-5.1 "
-        "and the study scope filed in PSC Case 24-T-0120. Out of scope: breaker duty (ASPEN), transfer limits and "
+        "public test case. The plant model and the model tests follow NYISO's Modeling Guidelines for "
+        "Interconnection Data (v1.2); section 8 lists where the pass marks differ. The criteria follow NYSRC's "
+        "Reliability Rules (v48, Rule B.1, Tables B-1/B-2) and NERC TPL-001-5.1. The report's structure follows the study "
+        "scope filed in PSC Case 24-T-0120, National Grid's case for underground 345 kV lines to the Micron site at Clay, "
+        "which is not a solar project. Out of scope: breaker duty (ASPEN), transfer limits and "
         "N-1-1 (TARA), electromagnetic transients (PSCAD), deliverability, protection settings and costs.", P))
     s.append(fig("oneline.png", 6.3))
     s.append(Paragraph("2. Model and data (TP-00)", H1))
@@ -203,7 +232,8 @@ def main() -> int:
     s.append(Paragraph(
         "Every study is a script (TP-07). The reference results come from this study's own Newton-Raphson "
         "power flow and classical-machine simulation in Python; the same cases are written as PSS/E RAW and DYR "
-        "files and run in PSS/E Xplore by scripts/psse/, so each result is checked by two independent tools.", P))
+        "files and run in PSS/E Xplore by scripts/psse/, so each result is checked by two independent tools. The one "
+        "exception is the stability dispatch check in section 9, which has run in the reference model only.", P))
     s.append(Paragraph("4. Base case and validation (TP-01)", H1))
     vrows = [(v["comparison"], v["max_dv_pu"], v["max_dangle_deg"], v["loss_ref_mw"], v["loss_other_mw"] or "-",
               "pass" if v["gate_pass"] == "True" else "FAIL") for v in val]
@@ -235,7 +265,9 @@ def main() -> int:
                  [1.4 * inch, 0.9 * inch, 0.6 * inch, 0.9 * inch, 0.9 * inch, 0.6 * inch, 0.8 * inch]))
     s.append(Paragraph(
         "With the POI held at 1.0 pu, the inverters' full reactive circle at rated power does not reach 0.95 pf "
-        "lagging at the high side: the main and step-up transformers absorb about 35 MVAr at full output. A "
+        f"lagging at the high side: of the {M.SOLAR.qmax + M.STORAGE.qmax:.1f} MVAr the inverters make, "
+        f"{float(nocap['lag_q_full_cap']):.1f} arrive with the tap at 1.00. The transformers use the rest, "
+        f"{M.SOLAR.qmax + M.STORAGE.qmax - float(nocap['lag_q_full_cap']):.1f} MVAr net of cable charging. A "
         "20 MVAr capacitor at the collector bus closes the gap. The tap matters for the inverters, not the POI: "
         "in the 39-bus case the POI runs near 1.05 pu, and with tap 1.025 the solar inverter terminal passed 1.10 pu "
         "after several outages, so the selected tap is 1.05 (fifth of five).", P))
@@ -253,8 +285,15 @@ def main() -> int:
         f"bus 39 the limit is {rb_39:.0f} MW, because more power then flows north through bus 2. The alternative "
         "is to re-rate or rebuild line 2-25 (500 MVA rate A, the limiting element in both runs). Two small "
         "high-voltage items at bus 25 (up to 1.070 pu) also appear; holding the POI at a lower schedule (1.04 pu, "
-        "tested) did not clear them and pushed the inverters below 0.90 pu after line 26-27 trips, so the "
+        "tested) removed one and brought the other to 1.0609 pu, below its value before the plant, but pushed the "
+        "inverters to 0.885 and 0.880 pu after line 26-27 trips, so the "
         "recommended fix is a coordinated voltage schedule for machine 37 next to bus 25.", P))
+    s.append(Paragraph(
+        f"Losing line 2-25 instead sends the same surplus out through line 26-27: {out225['pre-plant']:.1f}% of rate A before "
+        f"the plant, {out225['plant, proportional']:.1f}% with it and {out225['plant, bus 39']:.1f}% with the reduction at bus "
+        "39. That is inside the assumed 120% and not counted as a violation, but with a lower emergency rating it could need a "
+        "run-back too. The size of the run-back on line 26-27 also follows the emergency rating, so the owner's LTE ratings "
+        "for lines 2-25, 2-3 and 26-27 are the first data a real study would need.", P))
     if cmp_rows:
         s.append(Paragraph(
             f"PSS/E check: all {len(cmp_rows)} rows (three cases, base case included) match the reference in "
@@ -275,6 +314,24 @@ def main() -> int:
         "test system; the NYISO tests are really a check of the PSS/E REGCA1/REECA1/REPCA1 parameter set, "
         "which only the PSS/E runs can make. Storage uses REECC1, because REECCU1 is not in the PSS/E 36.7.1 model "
         "library; its state-of-charge values are assumptions. NYISO's reactive limit runs were not made in PSS/E.", P))
+    s.append(KeepTogether([Paragraph(
+        "<b>Pass marks against NYISO's.</b> The tests are NYISO's, but several of this study's pass marks are broader "
+        "(guideline v1.2, chapter 8.1):", P), tbl(["Item", "NYISO v1.2", "This study"], [
+        ("Flat run", "20 s on the SCR 3 and SCR 10 test systems; P within 0.1 MW, Q within 0.1 MVAr, synchronous machine "
+         "angle within 0.1 deg", "20 s on the 39-bus case; P only"),
+        ("Fault run length", "60 s", "20 s"),
+        ("Power after the fault", "P within 1.0 MW and Q within 1.0 MVAr of the start", "P within 5% (about 10 MW)"),
+        ("Voltage after the fault", "generator voltages at 0.9 pu or more within 5 s", "same mark, checked at the POI"),
+        ("Reactive limit runs", "20 s runs starting at Qmin and at Qmax", "not made"),
+        ("Storage charging", "tests repeated at maximum withdrawal if the project requests withdrawal", "not made"),
+        ("Frequency response gains", "Ddn and Dup of 20 or higher", "storage 20 and 20; solar Ddn 20, Dup 0"),
+    ], [1.4 * inch, 3.2 * inch, 2.2 * inch])]))
+    if q_shift:
+        s.append(Paragraph(
+            "Largest change of either inverter group's MVAr between the start and the end of the PSS/E fault runs: " +
+            "; ".join(f"SCR {n}{' selected design' if d else ''} {v:.1f} MVAr" for (n, d), v in q_shift.items()) +
+            ". The SCR 10 runs would not meet NYISO's 1.0 MVAr mark. The plant's total returns, but the two plant "
+            "controllers regulate the same bus and nothing fixes how they share the MVAr.", P))
     if usability_ok:
         def res(k):
             r = dyn.get(k)
@@ -293,8 +350,10 @@ def main() -> int:
             "The fault test was also made stricter: plant power must return to within 5% and the voltage must stop "
             "swinging. Evidence: results/psse/scr3_investigation.", P))
         s.append(Paragraph(
-            "<b>What the lower gain costs, and what a pass does not show.</b> Five seconds after the bus 26 fault cleared by "
-            "opening line 26-27, the POI is at 1.094 pu, against 1.067 pu with Kp = 18 and 1.053 pu before the fault. Just after "
+            "<b>What the lower gain costs, and what a pass does not show.</b> After the bus 26 fault cleared by "
+            "opening line 26-27, the POI swings between 1.000 and 1.110 pu from 1 to 5 s, against 1.021 to 1.092 pu with "
+            "Kp = 18; it was at 1.053 pu before the fault. The swing itself comes from the classical machines, which have no "
+            "damping. Just after "
             "clearing at SCR 3 the POI reaches 1.16 pu with the selected design and stays above 1.1 pu for about 3 cycles, and "
             "the inverter terminals reach 1.20 pu; no overvoltage trip is modelled, so ride-through was not checked. "
             "REGCA1 has no phase-locked loop and SCR 3 is at the edge of its valid range, so a real plant at that "
@@ -311,9 +370,34 @@ def main() -> int:
                  [1.5 * inch, 1.2 * inch, 0.7 * inch, 0.7 * inch, 1.2 * inch, 0.7 * inch, 0.7 * inch]))
     s.append(Paragraph(
         "Critical clearing times come from the reference model only. The PSS/E runs use the same classical machines "
-        "with the WECC generic plant models. Classical machines with no exciters, governors or damping are pessimistic, so the absolute clearing "
-        "times are low; the comparison before and after the plant is the useful part. The pre-existing "
-        "instability for faults on line 26-29 is reported, not caused by the plant.", P))
+        "with the WECC generic plant models. Classical machines leave out exciters, which usually help the first swing, and the decay of machine "
+        "flux during a fault, which hurts it, and they have no damping. The absolute clearing times are therefore not real "
+        "limits; the comparison between cases is the useful part. The reference model switches faults on quarter-cycle steps. "
+        "The pre-existing instability for faults on line 26-29 is reported, not caused by the plant.", P))
+    if disp:
+        s.append(Paragraph(
+            "<b>Is it the plant or the dispatch?</b> The proportional dispatch makes room for the plant partly by turning "
+            f"machine 38 down from {pg38['pre']:.0f} to {pg38['post']:.0f} MW, and machine 38 is the one that loses synchronism. "
+            "Two more cases separate the effects: no plant with machine 38 turned down by the same amount, and the plant "
+            "with the whole reduction at bus 39. Reference model only; the bus 39 case has not been run in PSS/E dynamics.", P))
+        cases = ("no plant, machine 38 turned down", "plant, bus 39")
+
+        def cell(r):
+            return f"{float(r['cct_cyc']):.1f}" + ("" if r["stable"] == "True" else " (NO)")
+        s.append(KeepTogether(tbl(["Fault bus / line opened", "Before the plant", "Plant, proportional", "No plant, machine 38 turned down",
+                      "Plant, bus 39"],
+                     [(f"{a['fault_bus']} / {a['cleared_by']}", cell(a), cell(b),
+                       *(cell(dispatch_row(c, a["fault_bus"], a["cleared_by"])) for c in cases))
+                      for a, b in zip(faults[0::2], faults[1::2])],
+                     [1.5 * inch, 1.2 * inch, 1.3 * inch, 1.6 * inch, 1.2 * inch])))
+        late = [r for r in lost39 if float(r["cct_cyc"]) >= 5]
+        s.append(Paragraph(
+            "Critical clearing time in cycles; (NO) means unstable at 5-cycle clearing in the 5 s run. Turning machine 38 down "
+            "without the plant makes both line 26-29 faults stable, so the gain is the dispatch's, not the plant's. With "
+            f"the reduction at bus 39, {len(lost39)} faults are unstable." +
+            "".join(f" The bus {r['fault_bus']} fault cleared by {r['cleared_by']} passes the 3 s clearing-time search but "
+                    f"loses synchronism at {float(r['t_180deg_s']):.1f} s in the 5 s run; this model is least reliable that late."
+                    for r in late), P))
     s.append(Paragraph("10. Automation (TP-07)", H1))
     s.append(Paragraph(
         "scripts/model.py holds every number; powerflow.py, contingency.py, dynamics.py and validate.py "
@@ -329,8 +413,9 @@ def main() -> int:
         f"and 2-3. A run-back to {rb_prop:.0f} MW on that outage, or a higher rating on line 2-25, removes it.",
         "The plant needs a 20 MVAr switched capacitor at the collector bus and main transformer tap 1.05 to meet "
         "0.95 pf at the high side with inverter voltages in range.",
-        ("No instability caused by the plant was found in the ten fault cases, in the reference model or in PSS/E "
-         "with the generic plant models." if pss_faults else
+        ("With the proportional dispatch all ten fault cases are stable with the plant, in the reference model and in PSS/E "
+         "with the generic plant models. This depends on the dispatch: with the reduction at bus 39 the reference model finds "
+         f"{len(lost39)} unstable, so that dispatch has to be run in PSS/E before the stability conclusion is final." if pss_faults else
          "No stability problem caused by the plant was found in the reference check; PSS/E runs with the generic "
          "plant models are needed before this conclusion is final."),
     ] + (["The plant models pass the PSS/E flat run, fault and small-disturbance tests with REPCA1 Kp = 3. The "

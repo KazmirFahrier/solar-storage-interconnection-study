@@ -68,8 +68,8 @@ cases below that lose half the plant. All values: `sensitivity.csv`.
   practice) means 3.75 or less. 3 gives a margin of about 2.5. It was chosen from the margin, not from the pass mark.
 - **39-bus system:** with `Kp` = 3 all ten plant fault cases stay stable, with angle spreads within 2 degrees of the
   present ones (`kp_39bus_faults.csv`).
-- **The cost is slower voltage control.** Five seconds after the bus 26 fault cleared by opening 26-27, the POI is at
-  1.094 pu with `Kp` = 3 and 1.067 with 18 (1.053 before the fault).
+- **The cost is looser voltage control.** After the bus 26 fault cleared by opening 26-27, the POI swings between 1.000
+  and 1.110 pu from 1 to 5 s with `Kp` = 3, and between 1.021 and 1.092 with 18 (1.053 before the fault).
 
 ## Limits
 

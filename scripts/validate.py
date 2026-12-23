@@ -6,7 +6,7 @@
 3. The solution stored in the MATPOWER file itself (MATPOWER without limits).
 4. PSS/E, once results/psse/pre_buses.csv exists.
 
-Gate (plan, end of week 3): voltages within 0.001 pu, losses within 0.5 MW.
+Gate: voltages within 0.001 pu, losses within 0.5 MW.
 Writes results/validation_buses.csv and results/validation_summary.csv.
 """
 from __future__ import annotations

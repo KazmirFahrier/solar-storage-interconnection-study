@@ -2,7 +2,7 @@
 
 _Portfolio study of a public test system and a fictional plant. Not a study of any real project._
 
-**Purpose.** Show that the 39-bus base case used in every study solves to the same answer in independent tools before any contingency is run (plan gate, end of week 3: bus voltages within 0.001 pu, losses within 0.5 MW, or an explained gap).
+**Purpose.** Show that the 39-bus base case used in every study solves to the same answer in independent tools before any contingency is run (plan gate: bus voltages within 0.001 pu, losses within 0.5 MW, or an explained gap).
 
 **Cases compared.** This study's Newton-Raphson power flow (scripts/powerflow.py) on MATPOWER case39; pandapower's own copy of case39; the solution stored in the MATPOWER file; PSS/E Xplore.
 

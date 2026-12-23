@@ -74,8 +74,8 @@ def main() -> int:
         ("Plant voltage control", "inverters hold the POI at its pre-plant voltage, Q shared by capability", "NYISO guideline: plant controller regulates the POI"),
         ("Dispatch with the plant", "other machines scaled down in proportion; second run at bus 39", "Plan"),
         ("Stability events", "three-phase fault, normal clearing 5 cycles (assumed), line opened", "NYSRC Table B-1 event 1"),
-        ("Flat run", "20 s, every machine within 0.1 MW", "NYISO guideline, model usability"),
-        ("Fault ride-through test", "9-cycle fault at the POI, SCR 3 and 10, V back to 0.9 pu within 5 s, no trip", "NYISO guideline, section 8"),
+        ("Flat run", "20 s, every machine within 0.1 MW", "NYISO guideline, model usability (NYISO also limits MVAr and angle; report section 8)"),
+        ("Fault ride-through test", "9-cycle fault at the POI, SCR 3 and 10, V back to 0.9 pu within 5 s, no trip", "NYISO guideline, section 8 (pass marks compared in report section 8)"),
     ], {1: 40, 2: 50, 3: 80})
 
     sheet(wb, "Buses", ["Bus", "Name", "kV", "Type", "Area", "Pd MW", "Qd MVAr", "Bs MVAr", "Vm (source)",
@@ -125,6 +125,7 @@ def main() -> int:
         ("2026-12-12", "Machine outages: governor pickup in proportion to Pmax", "Swing-only pickup of large units is not credible"),
         ("2026-12-22", "Storage model REECCU1 -> REECC1; REECA1 Vbias 1.0 -> 0; inverters flagged WMOD = 1", "PSS/E 36.7.1 manuals; needed for the PSS/E runs"),
         ("2026-12-22", "REPCA1 Kp 18 -> 3 on both plant controllers", "Voltage control unstable at SCR 3 above about 7.5; margin of about 2.5"),
+        ("2026-12-22", "Stability repeated without the plant (machine 38 turned down) and with the bus 39 dispatch, reference model only", "Shows whether the change on line 26-29 faults comes from the plant or from the dispatch"),
     ], {2: 60, 3: 80})
     wb.save(OUT)
     print(OUT)

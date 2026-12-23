@@ -1,0 +1,21 @@
+case,fault_bus,cleared_by,clearing_cyc,stable,max_angle_spread_deg,cct_cyc,min_v_poi_after_1s,t_180deg_s
+"no plant, machine 38 turned down",26,L 26-27,5.0,True,84.6,8.921875,1.0066,
+"plant, bus 39",26,L 26-27,5.0,True,102.0,7.703125,0.9711,
+"no plant, machine 38 turned down",26,L 26-28,5.0,True,99.5,6.63671875,0.9479,
+"plant, bus 39",26,L 26-28,5.0,True,119.8,5.72265625,0.9059,
+"no plant, machine 38 turned down",26,L 26-29,5.0,True,110.3,5.72265625,0.9189,
+"plant, bus 39",26,L 26-29,5.0,False,14814.1,4.3515625,0.6372,1.29167
+"no plant, machine 38 turned down",26,L 25-26,5.0,True,84.5,8.46484375,0.9408,
+"plant, bus 39",26,L 25-26,5.0,True,105.4,7.24609375,0.8863,
+"no plant, machine 38 turned down",27,L 26-27,5.0,True,75.9,12.42578125,1.0335,
+"plant, bus 39",27,L 26-27,5.0,True,92.2,10.4453125,1.0092,
+"no plant, machine 38 turned down",25,L 25-26,5.0,True,69.1,12.42578125,0.9845,
+"plant, bus 39",25,L 25-26,5.0,True,88.3,10.140625,0.9492,
+"no plant, machine 38 turned down",28,L 26-28,5.0,True,93.7,6.94140625,0.9481,
+"plant, bus 39",28,L 26-28,5.0,True,113.9,5.72265625,0.8973,
+"no plant, machine 38 turned down",29,L 26-29,5.0,True,121.2,4.9609375,0.8638,
+"plant, bus 39",29,L 26-29,5.0,False,17383.8,3.89453125,0.6222,0.95
+"no plant, machine 38 turned down",25,L 2-25,5.0,True,99.6,8.46484375,0.9131,
+"plant, bus 39",25,L 2-25,5.0,False,253.3,5.41796875,0.6902,4.54583
+"no plant, machine 38 turned down",2,L 2-25,5.0,True,91.8,10.90234375,0.935,
+"plant, bus 39",2,L 2-25,5.0,True,134.3,6.63671875,0.8081,
