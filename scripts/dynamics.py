@@ -244,6 +244,19 @@ def write(name, rows):
         w.writerows(rows)
 
 
+def angle_spread(row):
+    ang = [v for k, v in row.items() if k.startswith("ang_")]
+    return max(ang) - min(ang)
+
+
+def fault_row(tag, case, fault_bus, trip):
+    """Result row and trace for one fault with normal clearing, with its critical clearing time."""
+    ok, spread, rows = fault_run(case, fault_bus, trip, NORMAL_CLEARING_CYC)
+    return dict(case=tag, fault_bus=fault_bus, cleared_by=trip, clearing_cyc=NORMAL_CLEARING_CYC, stable=ok,
+                max_angle_spread_deg=round(spread, 1), cct_cyc=cct(case, fault_bus, trip),
+                min_v_poi_after_1s=round(min(r[f"v_{POI}"] for r in rows if r["t"] > 1.0), 4)), rows
+
+
 def main():
     pre = load_case39()
     post = plant_case("proportional")
@@ -260,18 +273,25 @@ def main():
     res = []
     for fb, trip in FAULTS:
         for tag, c in (("pre-plant", pre), ("plant", post)):
-            ok, spread, rows = fault_run(c, fb, trip, NORMAL_CLEARING_CYC)
-            res.append(dict(case=tag, fault_bus=fb, cleared_by=trip,
-                            clearing_cyc=NORMAL_CLEARING_CYC, stable=ok,
-                            max_angle_spread_deg=round(spread, 1),
-                            cct_cyc=cct(c, fb, trip),
-                            min_v_poi_after_1s=round(min(r[f"v_{POI}"] for r in rows
-                                                         if r["t"] > 1.0), 4)))
+            row, rows = fault_row(tag, c, fb, trip)
+            res.append(row)
             if (fb, trip) == (26, "L 26-27"):
                 write(f"stability_trace_{tag.replace(' ', '_')}_f26.csv",
                       [{k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()}
                        for r in rows])
     write("stability_faults.csv", res)
+    # dispatch check: is a change near the POI due to the plant, or to the machines turned down for it?
+    # First without the plant but with machine 38 at its proportional-dispatch output, then with the
+    # plant and the whole reduction at bus 39 (machine 38 stays at its original output).
+    less38 = pre.copy()
+    next(g for g in less38.gens if g.bus == 38).pg = next(g for g in post.gens if g.bus == 38).pg
+    disp = []
+    for fb, trip in FAULTS:
+        for tag, c in (("no plant, machine 38 turned down", less38), ("plant, bus 39", plant_case("bus39"))):
+            row, rows = fault_row(tag, c, fb, trip)
+            row["t_180deg_s"] = next((r["t"] for r in rows if angle_spread(r) >= 180.0), "")
+            disp.append(row)
+    write("stability_dispatch.csv", disp)
     # TP-05 style test on the test system: 9-cycle fault at the POI, SCR 3 and 10
     usab = []
     for scr in (3.0, 10.0):
@@ -293,7 +313,7 @@ def main():
               [{k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()}
                for r in rows])
     write("usability_tests.csv", usab)
-    for r in flat + res + usab:
+    for r in flat + res + disp + usab:
         print(r)
     return 0
 

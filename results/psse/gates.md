@@ -31,7 +31,9 @@ N-1: 181 rows (three cases, base case included) match the reference in convergen
 differences: 0.1 point of loading and 0.0007 pu in lowest voltage. The same 218 violations are found.
 
 Stability: all 20 fault runs give the same stable/unstable verdict as the reference. Before the plant, the faults
-at buses 26 and 29 cleared by opening 26-29 are unstable; with the plant they are stable.
+at buses 26 and 29 cleared by opening 26-29 are unstable; with the plant and the proportional dispatch they are stable.
+The reference model shows that this comes from machine 38 being turned down to make room for the plant, not from the
+plant (`../reference/stability_dispatch.csv`). The bus 39 dispatch has not been run in PSS/E dynamics.
 
 ## SCR 3 recovery: cause and change
 
@@ -39,8 +41,10 @@ With `Kp` = 18, the WECC example value, the plant's voltage control is unstable 
 settled at 0.889 pu with 191.8 MW, and even 1 MVAr for 0.1 s moved it off its operating point for good. The limit is
 between 7.5 and 8. `Kp` = 3 keeps a gain margin of about 2.5. Evidence: `scr3_investigation/README.md`.
 
-**Cost: slower voltage recovery.** Five seconds after the bus 26 fault cleared by opening 26-27, the POI is at 1.094 pu,
-against 1.067 pu with `Kp` = 18 (1.053 pu before the fault). That is the largest difference in the ten plant fault runs.
+**Cost: looser voltage control.** After the bus 26 fault cleared by opening 26-27, the POI swings between 1.000 and
+1.110 pu from 1 to 5 s, against 1.021 to 1.092 pu with `Kp` = 18 (1.053 pu before the fault). The swing does not die out,
+because the classical machines have no damping, so the values at one instant (1.094 and 1.067 pu at 5 s) do not measure a
+recovery time.
 
 **Validity limit.** REGCA1 has no phase-locked loop. EPRI considers this model type adequate above an SCR of about 3 to
 4, and WECC suggests EMT studies below about 2 to 3. SCR 3 is at the edge, so these passes do not prove that a real plant
