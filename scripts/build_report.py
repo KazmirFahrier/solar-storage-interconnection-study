@@ -117,7 +117,7 @@ def main() -> int:
                     f"a fault at bus {a['fault_bus']} cleared by {a['cleared_by']} ({float(a['cct_cyc']):.1f} to "
                     f"{float(b['cct_cyc']):.1f} cycles)" for a, b in worse) +
                 ", still above the 5-cycle clearing time" +
-                "".join(f", does not change for a fault at bus {a['fault_bus']} cleared by {a['cleared_by']}" for a, b in same) +
+                "".join(f", does not change in the 3 s search for a fault at bus {a['fault_bus']} cleared by {a['cleared_by']}" for a, b in same) +
                 f", and rises for the other {len(faults) // 2 - len(worse) - len(same)}.")
 
     def dispatch_row(case, fb, trip):
@@ -232,8 +232,10 @@ def main() -> int:
     s.append(Paragraph(
         "Every study is a script (TP-07). The reference results come from this study's own Newton-Raphson "
         "power flow and classical-machine simulation in Python; the same cases are written as PSS/E RAW and DYR "
-        "files and run in PSS/E Xplore by scripts/psse/, so each result is checked by two independent tools. The one "
-        "exception is the stability dispatch check in section 9, which has run in the reference model only.", P))
+        "files. The base case, the N-1 screens, the flat runs, the fault runs at 5-cycle clearing and the POI fault tests "
+        "also ran in PSS/E Xplore (scripts/psse/). Four results come from the reference model only: the reactive "
+        "capability table (section 6), the run-back sizes (section 7), the critical clearing times and the stability "
+        "dispatch check (both section 9).", P))
     s.append(Paragraph("4. Base case and validation (TP-01)", H1))
     vrows = [(v["comparison"], v["max_dv_pu"], v["max_dangle_deg"], v["loss_ref_mw"], v["loss_other_mw"] or "-",
               "pass" if v["gate_pass"] == "True" else "FAIL") for v in val]
@@ -373,6 +375,9 @@ def main() -> int:
         "with the WECC generic plant models. Classical machines leave out exciters, which usually help the first swing, and the decay of machine "
         "flux during a fault, which hurts it, and they have no damping. The absolute clearing times are therefore not real "
         "limits; the comparison between cases is the useful part. The reference model switches faults on quarter-cycle steps. "
+        "The clearing-time search uses 3 s runs. With 5 s runs the search gives shorter times for some of the faults at buses 25 "
+        "and 2, by up to about one cycle, and the same times for the others. The bus 25 fault cleared by line 2-25 then has "
+        "7.4 cycles before the plant and 7.2 with it, instead of 7.7 for both. "
         "The pre-existing instability for faults on line 26-29 is reported, not caused by the plant.", P))
     if disp:
         s.append(Paragraph(

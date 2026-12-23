@@ -11,14 +11,14 @@ Written as the reviewing engineer at a public body would write it about a filed 
 | Pre-contingency (N-0) flows within normal ratings and voltages within limits | NYSRC B.1; TPL-001 P0 | Report s.5, s.7 | met (bus 36 terminal set-point 1.0636 pu noted as source data) |
 | Single-element outages (lines, transformers, machines) tested, flows within emergency ratings | NYSRC Table B-1; TPL-001 P1 | Report s.5, s.7; results/reference/n1_*.csv | met in reference; PSS/E agrees |
 | Emergency (LTE) ratings used after a contingency | NYSRC B.1 | Data book Criteria | partly: LTE assumed 120% of rate A (source has none) |
-| Plant-caused violations separated from existing ones, with mitigation | PSC 24-T-0120 scope | Report s.7, n1_plant_effect.csv, runback.csv | met |
+| Plant-caused violations separated from existing ones, with mitigation | PSC 24-T-0120 scope | Report s.7, n1_plant_effect.csv, runback.csv | met (run-back sizes from the reference model only) |
 | Dispatch sensitivity | Plan; PSC 24-T-0120 scope | Report s.7, s.9 (two dispatches) | partly: N-1 in both tools; stability for the second dispatch in the reference model only |
 | P2-P7 events (bus faults, stuck breaker, overlapping outages, common structure) | TPL-001 Table 1 | - | not covered (no breaker/bus-section data in the test system; N-1-1 is a stretch item) |
-| Reactive capability 0.95 pf lagging and leading at the main transformer high side | NYISO Modeling Guidelines s.5 | Report s.6, reactive_check.csv | met with 20 MVAr capacitor and tap 1.05 |
+| Reactive capability 0.95 pf lagging and leading at the main transformer high side | NYISO Modeling Guidelines s.5 | Report s.6, reactive_check.csv | met with 20 MVAr capacitor and tap 1.05 (reference model only) |
 | Plant steady-state model: equivalent collector, GSU, generator; NYISO bus naming | NYISO Modeling Guidelines | Data book Plant sheet; RAW files | met |
 | Dynamic models REGCA1/REECA1(REECC1)/REPCA1 with documented parameters | NYISO Modeling Guidelines; WECC guideline | write_dyr.py, data book | partly: generic WECC defaults; parameter order checked in PSS/E |
 | Model usability: 20 s flat run, fault at POI on SCR 3 and 10 test systems, reactive limit runs | NYISO Modeling Guidelines s.8 | Report s.8 | partly: flat run and faults at SCR 3 and 10 pass in PSS/E with REPCA1 Kp = 3; some pass marks broader than NYISO's (report s.8); reactive limit and storage charging runs not made |
-| Three-phase faults with normal clearing; stable, damped response | NYSRC Table B-1; TPL-001 R4 | Report s.9 | partly: PSS/E and the reference agree for all 20 runs (proportional dispatch); classical machines only |
+| Three-phase faults with normal clearing; stable, damped response | NYSRC Table B-1; TPL-001 R4 | Report s.9 | partly: PSS/E and the reference agree for all 20 runs (proportional dispatch); classical machines only; critical clearing times from the reference model only |
 | Inverter-based resource performance (ride-through, IEEE 2800-2022) | NYSRC B.5 | - | not covered (generic models; IEEE 2800 conformance needs vendor models) |
 | Short-circuit / breaker duty | PSC 24-T-0120 scope; NYISO (ASPEN) | - | not covered (out of scope) |
 | Report contents: description, modeling, assumptions, criteria, method, results, mitigation, conclusions | PSC 24-T-0120 scope | TP-08 report | met (cost estimates excluded) |
